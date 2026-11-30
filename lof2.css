@@ -445,7 +445,6 @@
   margin-top: 20px;
   text-align: center;
 }
-
 /* ===== 22. AFFICHAGE DU PROFIL =========================================== */
 
 /* Conteneur général */
@@ -456,6 +455,7 @@
 
 .aerie-profile-page {
   width: 100%;
+  max-width: none;
   padding: 15px;
   color: var(--textColor);
   font-family: var(--font);
@@ -478,7 +478,7 @@
   background: var(--neutral);
   border-radius: 6px;
   color: var(--accentClrAlt);
-  font-family: Limelight,serif;
+  font-family: Limelight, serif;
   font-size: 26px;
   font-weight: 400;
   font-variant: normal;
@@ -511,14 +511,14 @@
 /* Grille principale */
 .aerie-profile-page .aerie-profile-layout {
   display: grid;
-  grid-template-columns: 210px minmax(0,1fr) 240px;
+  grid-template-columns: minmax(0, 27fr) minmax(0, 46fr) minmax(0, 27fr);
   align-items: stretch;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
   min-height: 410px;
   height: auto;
   margin: 0;
-  padding: 12px;
+  padding: 10px;
   background: var(--neutral);
   border-radius: 6px;
 }
@@ -550,9 +550,9 @@
   justify-content: center;
   align-items: center;
   flex: none;
-  min-height: 25px;
-  margin-bottom: 5px;
-  padding: 3px 6px;
+  min-height: 28px;
+  margin: 0 0 5px;
+  padding: 4px 6px;
   background: var(--neutral);
   border-radius: 3px;
   color: var(--accentClrAlt);
@@ -570,8 +570,9 @@
 .aerie-profile-fields {
   flex: 1;
   min-width: 0;
-  padding: 3px 5px;
-  font-size: 12px;
+  padding: 5px;
+  color: var(--textColor);
+  font-size: 16px;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -581,39 +582,51 @@
   display: block;
   width: 100%;
   min-width: 0;
-  margin: 0 0 4px;
+  margin: 0 0 5px;
   padding: 0;
   background: transparent;
   border: 0;
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .aerie-profile-page .profile_field:last-child {
   margin-bottom: 0;
 }
 
-/* Libellé */
-.aerie-profile-page .profile_field label {
+/* Libellés des champs */
+.aerie-profile-page .profile_field label,
+.aerie-profile-page .profile_field label span {
   display: inline;
   margin: 0;
   padding: 0;
-  color: var(--accentClrDark);
+  color: var(--accentClr) !important;
+  font-family: inherit;
   font-size: inherit;
   font-weight: 600;
+  line-height: inherit;
 }
 
-/* Valeur */
+/* Valeurs des champs */
 .aerie-profile-page .profile_field field {
   display: inline;
   margin: 0;
   padding: 0;
   color: var(--textColor);
+  font-family: inherit;
   font-size: inherit;
+  line-height: inherit;
 }
 
+/* Valeurs non éditables */
 .aerie-profile-page .profile_field .field_uneditable {
   display: inline;
+  color: var(--textColor);
+  font-size: inherit;
+  line-height: inherit;
 }
 
+/* Images des champs */
 .aerie-profile-page .profile_field img {
   max-width: 100%;
   height: auto;
@@ -635,7 +648,7 @@
   display: none !important;
 }
 
-/* Liens */
+/* Liens des champs */
 .aerie-profile-fields a {
   color: var(--accentClr);
 }
@@ -662,7 +675,7 @@
   flex: 0 0 auto;
   width: 100%;
   min-height: 58px;
-  padding: 8px 48px 8px 8px;
+  padding: 8px 40px 8px 8px;
   background: var(--neutralDark);
   border-radius: 6px;
   overflow: hidden;
@@ -675,12 +688,12 @@
   right: 7px;
   transform: translateY(-50%);
   color: var(--textColor);
-  font: 46px/1 Garamond,serif;
+  font: 46px/1 Garamond, serif;
   opacity: .2;
   pointer-events: none;
 }
 
-/* Libellés */
+/* Libellés des statistiques */
 .aerie-profile-stat-label {
   position: relative;
   z-index: 1;
@@ -690,13 +703,13 @@
   line-height: 1.1;
 }
 
-/* Valeurs */
+/* Valeurs des statistiques */
 .aerie-profile-stat-value {
   position: relative;
   z-index: 1;
   margin-top: 3px;
   color: var(--textColor);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.3;
 }
 
@@ -727,17 +740,16 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
 /* Informations du personnage */
 .aerie-profile-character {
-  flex: 3 0 auto;
+  flex: 1;
   min-height: 210px;
 }
 
 /* Partie inférieure */
 .aerie-profile-bottom {
   display: grid;
-  grid-template-columns: minmax(0,1fr) 135px;
+  grid-template-columns: minmax(0, 1fr) 125px;
   align-items: stretch;
-  flex: 2 0 auto;
-  gap: 10px;
+  gap: 8px;
   min-height: 160px;
 }
 
@@ -759,12 +771,13 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   padding: 0;
 }
 
-/* Conteneur individuel */
+/* Conteneurs individuels des contacts */
 .aerie-profile-contacts > div {
   display: flex;
   flex: 1;
   align-items: stretch;
   width: 100%;
+  min-width: 0;
   min-height: 30px;
   margin: 0;
   padding: 0;
@@ -778,6 +791,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   align-items: stretch;
   width: 100%;
   min-width: 0;
+  margin: 0;
+  padding: 0;
 }
 
 /* Liens de contact */
@@ -798,10 +813,10 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   font-variant-caps: all-small-caps;
   line-height: 1.2;
   text-align: center;
-  transition: color .2s ease,border-color .2s ease;
+  transition: color .2s ease, border-color .2s ease;
 }
 
-/* Survol */
+/* Survol des contacts */
 .aerie-profile-page .aerie-profile-contacts a:hover {
   color: var(--accentClrAlt) !important;
   border-color: var(--accentClrAlt);
@@ -821,11 +836,11 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   display: flex;
   align-items: center;
   flex: none;
-  gap: 12px;
+  gap: 10px;
   min-height: 30px;
   padding: 3px 5px;
-  color: var(--groupColor,var(--accentClrAlt));
-  font-family: Limelight,serif;
+  color: var(--groupColor, var(--accentClrAlt));
+  font-family: Limelight, serif;
   font-size: 21px;
   font-weight: 400;
   line-height: 1.2;
@@ -845,33 +860,35 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 /* Cadre de l'avatar */
 .aerie-profile-page .aerie-profile-avatar {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 1;
+  display: block;
+  flex: none;
   width: 100%;
   min-width: 0;
-  min-height: 340px;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
   height: auto;
   margin: 0;
-  padding: 8px;
+  padding: 6px;
   background: var(--neutralDark);
   border-radius: 6px;
   overflow: hidden;
 }
 
-/* Image de l'avatar sans zoom ni découpe */
+/* Avatar sans zoom ni découpe */
 .aerie-profile-page .aerie-profile-avatar img {
-  position: static;
+  position: static !important;
   display: block;
-  width: 100%;
-  height: auto;
-  max-width: 100%;
-  max-height: none;
-  margin: 0;
-  padding: 0;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0;
+  min-height: 0;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
   object-fit: contain;
-  object-position: center;
+  object-position: center top;
   border: 0;
   border-radius: 5px;
 }
@@ -879,8 +896,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 /* Rang */
 .aerie-profile-rank {
   flex: none;
-  color: var(--accentClrDark);
-  font-size: 12px;
+  color: var(--accentClr);
+  font-size: 14px;
   text-align: center;
 }
 
@@ -892,7 +909,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 /* Statut en ligne */
 .aerie-profile-online {
   flex: none;
-  font-size: 11px;
+  color: var(--textColor);
+  font-size: 12px;
   text-align: center;
 }
 
@@ -962,4 +980,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 15px;
+}
+
+.aerie-profile-moderation:empty {
+  display: none;
 }
