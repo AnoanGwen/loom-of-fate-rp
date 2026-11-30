@@ -998,3 +998,97 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 .aerie-profile-moderation:empty {
   display: none;
 }
+/* ----- AJUSTEMENT DES PROPORTIONS --------------------------------------- */
+
+/* Élargissement de la fenêtre du profil */
+.aerie-profile-page {
+  width: 960px !important;
+  max-width: var(--forumSize) !important;
+}
+
+/* Grille principale */
+.aerie-profile-page .aerie-profile-layout {
+  grid-template-columns: 220px minmax(0, 1fr) 220px;
+  height: 450px;
+  gap: 15px;
+  padding: 15px;
+}
+
+/* Hauteur des colonnes */
+.aerie-profile-left,
+.aerie-profile-center,
+.aerie-profile-right {
+  height: 420px;
+}
+
+/* Cadre du joueur */
+.aerie-profile-player {
+  min-height: 140px;
+}
+
+/* Partie inférieure de la colonne centrale */
+.aerie-profile-bottom {
+  grid-template-columns: minmax(0, 1fr) 140px;
+  flex: 0 0 165px;
+  height: 165px;
+}
+
+/* Warnings */
+.aerie-profile-warnings {
+  height: 165px;
+}
+
+/* Contacts */
+.aerie-profile-page .aerie-profile-contacts {
+  width: 140px;
+  height: 165px;
+  justify-content: space-evenly;
+}
+
+/* Centrage vertical de la colonne de l'avatar */
+.aerie-profile-right {
+  justify-content: center;
+}
+
+
+/* ----- COULEURS ET LISIBILITÉ ------------------------------------------- */
+
+/* Titres des cadres */
+.aerie-profile-page .aerie-profile-heading {
+  color: var(--accentClrAlt);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Noms des champs */
+.aerie-profile-page .profile_field label,
+.aerie-profile-page .profile_field label span {
+  color: var(--accentClr) !important;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* Valeurs des champs */
+.aerie-profile-page .profile_field field,
+.aerie-profile-page .profile_field .field_uneditable {
+  color: var(--textColor);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Titres des statistiques */
+.aerie-profile-stat-label {
+  color: var(--accentClr);
+  font-weight: 700;
+}
+
+/* Liens de contact */
+.aerie-profile-page .aerie-profile-contacts a {
+  color: var(--accentClr) !important;
+  font-weight: 700;
+}
+
+/* Survol des contacts */
+.aerie-profile-page .aerie-profile-contacts a:hover {
+  color: var(--accentClrAlt) !important;
+}
