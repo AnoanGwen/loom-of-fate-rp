@@ -457,6 +457,7 @@
   width: 100%;
   max-width: none;
   padding: 15px;
+  background: var(--body);
   color: var(--textColor);
   font-family: var(--font);
 }
@@ -465,19 +466,21 @@
   text-decoration: none;
 }
 
-/* Bandeau du personnage */
+
+/* ----- BANDEAU DU PERSONNAGE -------------------------------------------- */
+
 .aerie-profile-page .aerie-profile-title {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 20px;
+  gap: 25px;
   width: 100%;
-  min-height: 60px;
+  height: 60px;
   margin: 0 0 10px;
-  padding: 12px 25px;
+  padding: 0 45px;
   background: var(--neutral);
   border-radius: 6px;
-  color: var(--accentClrAlt);
+  color: var(--textColor);
   font-family: Limelight, serif;
   font-size: 26px;
   font-weight: 400;
@@ -511,14 +514,14 @@
 /* Grille principale */
 .aerie-profile-page .aerie-profile-layout {
   display: grid;
-  grid-template-columns: minmax(0, 27fr) minmax(0, 46fr) minmax(0, 27fr);
-  align-items: stretch;
-  gap: 10px;
+  grid-template-columns: 200px minmax(0, 1fr) 220px;
+  align-items: start;
+  gap: 15px;
   width: 100%;
-  min-height: 410px;
-  height: auto;
+  height: 410px;
+  min-height: 0;
   margin: 0;
-  padding: 10px;
+  padding: 15px;
   background: var(--neutral);
   border-radius: 6px;
 }
@@ -532,6 +535,7 @@
   align-items: stretch;
   gap: 8px;
   min-width: 0;
+  height: 380px;
 }
 
 /* Cadres d'informations */
@@ -539,6 +543,7 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  min-height: 0;
   padding: 6px;
   background: var(--neutralDark);
   border-radius: 6px;
@@ -547,19 +552,19 @@
 /* Titres des cadres */
 .aerie-profile-heading {
   display: flex;
-  justify-content: center;
   align-items: center;
-  flex: none;
-  min-height: 28px;
+  justify-content: center;
+  flex: 0 0 25px;
+  height: 25px;
   margin: 0 0 5px;
-  padding: 4px 6px;
+  padding: 3px 5px;
   background: var(--neutral);
   border-radius: 3px;
-  color: var(--accentClrAlt);
+  color: var(--textColor);
   font-size: 18px;
   font-variant-caps: all-small-caps;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1;
   text-align: center;
 }
 
@@ -570,11 +575,17 @@
 .aerie-profile-fields {
   flex: 1;
   min-width: 0;
-  padding: 5px;
+  min-height: 0;
+  padding: 3px 5px;
   color: var(--textColor);
   font-size: 16px;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
+  line-height: 1.5;
+  text-align: left;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+  scrollbar-width: thin;
+  scrollbar-color: var(--borderClr) transparent;
 }
 
 /* Champ individuel */
@@ -586,8 +597,8 @@
   padding: 0;
   background: transparent;
   border: 0;
-  font-size: inherit;
-  line-height: inherit;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 .aerie-profile-page .profile_field:last-child {
@@ -597,10 +608,11 @@
 /* Libellés des champs */
 .aerie-profile-page .profile_field label,
 .aerie-profile-page .profile_field label span {
-  display: inline;
+  display: inline !important;
+  width: auto !important;
   margin: 0;
   padding: 0;
-  color: var(--accentClr) !important;
+  color: var(--textColor) !important;
   font-family: inherit;
   font-size: inherit;
   font-weight: 600;
@@ -609,19 +621,19 @@
 
 /* Valeurs des champs */
 .aerie-profile-page .profile_field field {
-  display: inline;
+  display: inline !important;
+  width: auto !important;
   margin: 0;
   padding: 0;
   color: var(--textColor);
   font-family: inherit;
   font-size: inherit;
+  font-weight: 400;
   line-height: inherit;
 }
 
-/* Valeurs non éditables */
 .aerie-profile-page .profile_field .field_uneditable {
   display: inline;
-  color: var(--textColor);
   font-size: inherit;
   line-height: inherit;
 }
@@ -663,7 +675,7 @@
 /* Cadre du joueur */
 .aerie-profile-player {
   flex: 1;
-  min-height: 110px;
+  min-height: 100px;
 }
 
 /* Cadres des statistiques */
@@ -672,10 +684,11 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  flex: 0 0 auto;
+  flex: 0 0 50px;
   width: 100%;
-  min-height: 58px;
-  padding: 8px 40px 8px 8px;
+  height: 50px;
+  min-height: 50px;
+  padding: 6px;
   background: var(--neutralDark);
   border-radius: 6px;
   overflow: hidden;
@@ -685,10 +698,10 @@
 .aerie-profile-stat-number {
   position: absolute;
   top: 50%;
-  right: 7px;
+  right: 6px;
   transform: translateY(-50%);
   color: var(--textColor);
-  font: 46px/1 Garamond, serif;
+  font: 50px/1 Garamond, serif;
   opacity: .2;
   pointer-events: none;
 }
@@ -698,9 +711,10 @@
   position: relative;
   z-index: 1;
   color: var(--accentClr);
-  font-size: 17px;
+  font-size: 18px;
   font-variant-caps: all-small-caps;
-  line-height: 1.1;
+  font-weight: 400;
+  line-height: 1;
 }
 
 /* Valeurs des statistiques */
@@ -710,16 +724,18 @@
   margin-top: 3px;
   color: var(--textColor);
   font-size: 14px;
-  line-height: 1.3;
+  line-height: 1.2;
 }
 
 /* Nombre de messages */
 .aerie-profile-messages .profile_field {
   margin: 0;
+  font-size: 14px;
+  line-height: 1.2;
 }
 
 .aerie-profile-messages .profile_field > label {
-  display: none;
+  display: none !important;
 }
 
 /* Statistiques cliquables */
@@ -741,7 +757,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 /* Informations du personnage */
 .aerie-profile-character {
   flex: 1;
-  min-height: 210px;
+  min-height: 0;
 }
 
 /* Partie inférieure */
@@ -749,46 +765,52 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 125px;
   align-items: stretch;
-  gap: 8px;
-  min-height: 160px;
+  flex: 0 0 159px;
+  gap: 15px;
+  width: 100%;
+  height: 159px;
+  min-height: 0;
 }
 
 /* Warnings */
 .aerie-profile-warnings {
+  width: 100%;
+  height: 159px;
   min-width: 0;
+  min-height: 0;
 }
 
 /* Conteneur des contacts */
 .aerie-profile-page .aerie-profile-contacts {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   align-items: stretch;
-  gap: 5px;
-  width: 100%;
-  height: 100%;
+  gap: 10px;
+  width: 125px;
+  height: 159px;
   margin: 0;
   padding: 0;
+  background: transparent;
+  border: 0;
 }
 
 /* Conteneurs individuels des contacts */
-.aerie-profile-contacts > div {
+.aerie-profile-page .aerie-profile-contacts > div {
   display: flex;
-  flex: 1;
-  align-items: stretch;
+  flex: none;
+  align-items: center;
   width: 100%;
   min-width: 0;
-  min-height: 30px;
+  min-height: 0;
   margin: 0;
   padding: 0;
 }
 
 /* Conteneurs internes de Forumactif */
-.aerie-profile-contacts field,
-.aerie-profile-contacts .field_uneditable {
-  display: flex;
-  flex: 1;
-  align-items: stretch;
+.aerie-profile-page .aerie-profile-contacts field,
+.aerie-profile-page .aerie-profile-contacts .field_uneditable {
+  display: block;
   width: 100%;
   min-width: 0;
   margin: 0;
@@ -797,19 +819,17 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
 /* Liens de contact */
 .aerie-profile-page .aerie-profile-contacts a {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   margin: 0;
-  padding: 5px 2px;
+  padding: 3px 0 5px;
   background: transparent;
   border: 0;
-  border-bottom: 2px solid var(--accentClr);
+  border-bottom: 1px solid var(--accentClr);
   border-radius: 0;
-  color: var(--accentClr) !important;
+  color: var(--textColor) !important;
   font-size: 14px;
+  font-weight: 400;
   font-variant-caps: all-small-caps;
   line-height: 1.2;
   text-align: center;
@@ -818,28 +838,36 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
 /* Survol des contacts */
 .aerie-profile-page .aerie-profile-contacts a:hover {
-  color: var(--accentClrAlt) !important;
+  color: var(--accentClr) !important;
   border-color: var(--accentClrAlt);
 }
 
 /* Contacts non renseignés */
-.aerie-profile-contacts > div.is-empty,
-.aerie-profile-contacts > div:empty {
+.aerie-profile-page .aerie-profile-contacts > div.is-empty,
+.aerie-profile-page .aerie-profile-contacts > div:empty {
   display: none;
 }
 
 
 /* ----- COLONNE DROITE --------------------------------------------------- */
 
+/* Disposition de la colonne */
+.aerie-profile-right {
+  align-items: center;
+  justify-content: flex-start;
+}
+
 /* Groupe */
 .aerie-profile-group {
   display: flex;
   align-items: center;
-  flex: none;
-  gap: 10px;
-  min-height: 30px;
-  padding: 3px 5px;
-  color: var(--groupColor, var(--accentClrAlt));
+  justify-content: flex-start;
+  flex: 0 0 30px;
+  gap: 15px;
+  width: 220px;
+  height: 30px;
+  padding: 0 5px;
+  color: var(--groupColor, var(--textColor));
   font-family: Limelight, serif;
   font-size: 21px;
   font-weight: 400;
@@ -848,6 +876,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
 .aerie-profile-group::after {
   content: "";
+  display: block;
   flex: 1;
   height: 1px;
   background: var(--accentClr);
@@ -860,62 +889,45 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 /* Cadre de l'avatar */
 .aerie-profile-page .aerie-profile-avatar {
   position: relative;
-  display: block;
-  flex: none;
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  min-height: 0;
-  max-height: none;
-  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 340px;
+  width: 220px !important;
+  height: 340px !important;
+  min-width: 220px;
+  max-width: 220px;
+  min-height: 340px;
+  max-height: 340px;
   margin: 0;
-  padding: 6px;
-  background: var(--neutralDark);
+  padding: 8px;
+  background: var(--body);
+  border: 2px solid var(--neutralDark);
   border-radius: 6px;
   overflow: hidden;
 }
 
-/* Avatar sans zoom ni découpe */
+/* Image de l'avatar */
 .aerie-profile-page .aerie-profile-avatar img {
   position: static !important;
   display: block;
-  width: 100% !important;
-  height: auto !important;
-  min-width: 0;
-  min-height: 0;
-  max-width: none !important;
-  max-height: none !important;
+  width: 200px !important;
+  height: 320px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 200px !important;
+  max-height: 320px !important;
   margin: 0 !important;
   padding: 0 !important;
-  object-fit: contain;
-  object-position: center top;
+  object-fit: contain !important;
+  object-position: center;
   border: 0;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
-/* Rang */
-.aerie-profile-rank {
-  flex: none;
-  color: var(--accentClr);
-  font-size: 14px;
-  text-align: center;
-}
-
-.aerie-profile-rank img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Statut en ligne */
-.aerie-profile-online {
-  flex: none;
-  color: var(--textColor);
-  font-size: 12px;
-  text-align: center;
-}
-
-.aerie-profile-rank:empty,
-.aerie-profile-online:empty {
+/* Rang et statut : absents de la maquette */
+.aerie-profile-page .aerie-profile-rank,
+.aerie-profile-page .aerie-profile-online {
   display: none;
 }
 
@@ -955,13 +967,14 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   border-radius: 6px;
 }
 
-.aerie-profile-source.is-empty {
+.aerie-profile-source.is-empty,
+.aerie-profile-source:empty {
   display: none;
 }
 
 /* Liens de recherche natifs */
 .aerie-profile-searchlinks {
-  display: none;
+  display: none !important;
 }
 
 /* Feuille de personnage */
