@@ -1841,7 +1841,6 @@ body {
   width: 116px;
   height: 116px;
   margin-top: -58px;
-  background: var(--categoryImg) center/cover no-repeat;
   border: 5px solid var(--accentClr);
   border-radius: 50%;
   overflow: hidden;
