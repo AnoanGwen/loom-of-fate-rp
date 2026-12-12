@@ -637,7 +637,7 @@ body {
   gap: 20px;
   align-items: stretch;
   box-sizing: border-box;
-  background: var(--neutral);
+  background: var(--body);
   border: 2px solid var(--borderClr);
   border-radius: 12px;
 }
@@ -922,7 +922,7 @@ body {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  background: var(--neutral);
+  background: var(--body);
   border: 2px solid var(--borderClr);
   border-radius: 12px;
   color: var(--textColorAccent) !important;
@@ -957,7 +957,7 @@ body {
   margin: 0 0 18px;
   padding: 15px 20px;
   box-sizing: border-box;
-  background: var(--neutral);
+  background: var(--body);
   border: 2px solid var(--borderClr);
   border-radius: 6px;
   color: var(--textColor);
