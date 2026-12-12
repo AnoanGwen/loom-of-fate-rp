@@ -1750,7 +1750,7 @@ body {
   background: var(--neutral);
   border: 2px solid var(--borderClr);
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 14px;
   text-align: justify;
   text-justify: inter-word;
