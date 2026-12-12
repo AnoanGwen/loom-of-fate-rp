@@ -331,7 +331,7 @@ body {
   background: var(--body);
   border: 2px solid var(--borderClr);
   border-radius: 12px;
-  color: var(--textColorAccent);
+  color: var(--accentClrDark);
   font-family: "Limelight",serif !important;
   font-variant-caps: normal;
   text-transform: none;
