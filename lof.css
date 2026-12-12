@@ -447,7 +447,7 @@ body {
 .aerie-forum_lasttitle:hover,
 .aerie-forum_title:hover,
 .aerie-forum_sub a:hover {
-  color: var(--accentClr);
+  color: var(--accentClrDark);
 }
 
 .aerie-forum_lastposter {
