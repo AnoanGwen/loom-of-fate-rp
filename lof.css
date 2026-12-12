@@ -1,4 +1,6 @@
-/* ===== 9. ADAPTATIONS GÉNÉRALES ========================================== */
+/* ===== 11. ADAPTATIONS GÉNÉRALES ================================== */
+
+/* --- 11.1 ÉLÉMENTS COMMUNS --------------------- */
 
 .aerie-smallcaps,
 .aerie-accent-box,
@@ -29,7 +31,7 @@
 .aerie-title {
   color: var(--accentClr);
   text-align: center;
-  font-family: Garamond,serif;
+  font-family: Garamond, serif;
 }
 
 .aerie-accent-box,
@@ -102,7 +104,17 @@
   overflow: auto;
 }
 
-:is( .sidebar button,.sidebar .button,.sidebar_bottom>*,.theme-toggle,.page-actions .button,.page-actions input[type="submit"],.page-actions input[type="button"] ) {
+/* --- 11.2 BOUTONS ET BARRE D’ACTIONS ----------- */
+
+:is(
+  .sidebar button,
+  .sidebar .button,
+  .sidebar_bottom > *,
+  .theme-toggle,
+  .page-actions .button,
+  .page-actions input[type="submit"],
+  .page-actions input[type="button"]
+) {
   background: var(--neutral);
   color: var(--textColor);
   border: 1px solid var(--borderClr);
@@ -111,13 +123,21 @@
   transition: .2s ease;
 }
 
-:is( .sidebar button,.sidebar .button,.sidebar_bottom>*,.theme-toggle,.page-actions .button,.page-actions input[type="submit"],.page-actions input[type="button"] ):hover {
+:is(
+  .sidebar button,
+  .sidebar .button,
+  .sidebar_bottom > *,
+  .theme-toggle,
+  .page-actions .button,
+  .page-actions input[type="submit"],
+  .page-actions input[type="button"]
+):hover {
   background: var(--neutralDark);
   color: var(--accentClr);
   border-color: var(--accentClr);
 }
 
-.page-actions :is(.button,input[type="submit"],input[type="button"]) {
+.page-actions :is(.button, input[type="submit"], input[type="button"]) {
   padding: 6px 12px;
 }
 
@@ -127,13 +147,14 @@
   border-radius: 6px;
 }
 
-/* Conteneur d’un forum */
+/* --- 11.3 FORUMS ET LISTES DU QEEL ------------- */
+
 .aerie-forum {
   width: 100%;
   margin: 0;
   padding: 18px 25px 14px;
   display: grid;
-  grid-template-columns: 150px 120px minmax(0,1fr);
+  grid-template-columns: 150px 120px minmax(0, 1fr);
   grid-template-areas: "last stats content" "last sub sub";
   gap: 10px 20px;
   align-items: stretch;
@@ -146,17 +167,18 @@ a.aerie-forum_lastauthor:hover {
   filter: brightness(1.15);
 }
 
-:is(.aerie-qeel_recent-list,.aerie-qeel_online-list)::-webkit-scrollbar {
+:is(.aerie-qeel_recent-list, .aerie-qeel_online-list)::-webkit-scrollbar {
   width: 4px;
 }
 
-:is(.aerie-qeel_recent-list,.aerie-qeel_online-list)::-webkit-scrollbar-thumb {
+:is(.aerie-qeel_recent-list, .aerie-qeel_online-list)::-webkit-scrollbar-thumb {
   background: var(--accentClr);
 }
 
-/* ===== 10. HEADER ET NAVIGATION ========================================== */
+/* ===== 12. BANNIÈRE ET NAVIGATION ================================= */
 
-/* Barre de navigation fixe */
+/* --- 12.1 BARRE DE NAVIGATION ------------------ */
+
 .navbar {
   position: fixed;
   inset: 0 0 auto 0;
@@ -177,7 +199,7 @@ body {
   padding-top: 42px !important;
 }
 
-.navbar>a {
+.navbar > a {
   position: relative;
   display: flex;
   align-items: center;
@@ -189,12 +211,12 @@ body {
   transition: .2s ease;
 }
 
-.navbar>a:not(:last-child)::after {
+.navbar > a:not(:last-child)::after {
   content: "✵";
   position: absolute;
   left: calc(100% + 17px);
   top: 50%;
-  transform: translate(-50%,-50%);
+  transform: translate(-50%, -50%);
   color: var(--accentClr);
   font-size: 11px;
   line-height: 1;
@@ -202,13 +224,13 @@ body {
   pointer-events: none;
 }
 
-.navbar>a:hover,
+.navbar > a:hover,
 .navbar .nav-map {
   color: var(--accentClr);
 }
 
 .navbar .nav-logout,
-.navbar .nav-logout:is(:link,:visited,:hover,:focus,:active) {
+.navbar .nav-logout:is(:link, :visited, :hover, :focus, :active) {
   background: transparent !important;
   color: var(--textColorAccent) !important;
   border: 0 !important;
@@ -220,7 +242,7 @@ body {
 }
 
 .navbar .nav-register,
-.navbar .nav-register:is(:link,:visited,:hover,:focus,:active) {
+.navbar .nav-register:is(:link, :visited, :hover, :focus, :active) {
   background: transparent !important;
   color: var(--textColorAccent) !important;
   border: 0 !important;
@@ -256,7 +278,8 @@ body {
   padding: 0 !important;
 }
 
-/* Bannière du forum */
+/* --- 12.2 BANNIÈRE ----------------------------- */
+
 #header {
   display: block !important;
   width: 960px !important;
@@ -272,7 +295,9 @@ body {
   display: none !important;
 }
 
-/* ===== 11. CATÉGORIES ET FORUMS ========================================== */
+/* ===== 13. CATÉGORIES ET FORUMS =================================== */
+
+/* --- 13.1 CATÉGORIES --------------------------- */
 
 .aerie-category-img {
   background: var(--categoryImg) center/cover no-repeat;
@@ -351,6 +376,8 @@ body {
   font-variant-caps: normal !important;
   text-transform: none !important;
 }
+
+/* --- 13.2 DERNIER MESSAGE ---------------------- */
 
 .aerie-forum_last {
   grid-area: last;
@@ -455,6 +482,8 @@ body {
   text-align: center;
 }
 
+/* --- 13.3 STATISTIQUES ------------------------- */
+
 .aerie-forum_stats {
   grid-area: stats;
   width: 120px;
@@ -494,6 +523,8 @@ body {
 .aerie-forum_stat span {
   margin-top: 4px;
 }
+
+/* --- 13.4 PRÉSENTATION DU FORUM ---------------- */
 
 .aerie-forum_content {
   grid-area: content;
@@ -553,7 +584,7 @@ body {
   min-width: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5,minmax(0,1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
   align-items: start;
   font-size: 0;
@@ -588,19 +619,20 @@ body {
   background: var(--accentClr);
 }
 
-:is(.cat_new,.forum_new) .aerie-forum_avatar {
+:is(.cat_new, .forum_new) .aerie-forum_avatar {
   border-color: var(--accentClrAlt);
 }
 
-/* ===== 12. LISTE DES SUJETS ============================================== */
+/* ===== 14. LISTE DES SUJETS ======================================= */
 
-/* Conteneur d’un sujet */
+/* --- 14.1 PRÉSENTATION DES SUJETS -------------- */
+
 .aerie-topic {
   width: 100%;
   margin: 0 0 12px;
   padding: 12px 18px;
   display: grid;
-  grid-template-columns: 100px 120px minmax(0,1fr);
+  grid-template-columns: 100px 120px minmax(0, 1fr);
   gap: 20px;
   align-items: stretch;
   box-sizing: border-box;
@@ -782,6 +814,8 @@ body {
   font-size: var(--little-size);
 }
 
+/* --- 14.2 NAVIGATION ET BOUTONS ---------------- */
+
 .aerie-forum-actions,
 .aerie-forum-actions-bottom {
   width: 100%;
@@ -867,6 +901,8 @@ body {
   width: auto !important;
 }
 
+/* --- 14.3 TITRE ET DESCRIPTION DU FORUM -------- */
+
 .aerie-forum-container {
   width: 100%;
   margin: 0;
@@ -937,15 +973,17 @@ body {
   background: var(--accentClr);
 }
 
+/* --- 14.4 BAS DE PAGE -------------------------- */
+
 .aerie-forum-actions-bottom {
   margin: 12px 0 25px;
 }
 
-.aerie-forum-actions-bottom>.button:first-child {
+.aerie-forum-actions-bottom > .button:first-child {
   margin-right: auto;
 }
 
-.aerie-forum-actions-bottom>a.button,
+.aerie-forum-actions-bottom > a.button,
 .aerie-forum-actions-bottom .pagination {
   margin-left: auto;
 }
@@ -962,7 +1000,9 @@ body {
   border-radius: 0 6px 12px 0 !important;
 }
 
-/* ===== 13. PAGE D’UN SUJET =============================================== */
+/* ===== 15. PAGE D’UN SUJET ======================================== */
+
+/* --- 15.1 NAVIGATION ET BOUTONS ---------------- */
 
 .aerie-viewtopic-actions {
   width: 100%;
@@ -1034,9 +1074,11 @@ body {
   color: var(--textColorAccent) !important;
 }
 
-.aerie-viewtopic-actions>.pagination:empty {
+.aerie-viewtopic-actions > .pagination:empty {
   display: none;
 }
+
+/* --- 15.2 TITRE ET PARTICIPANTS ---------------- */
 
 .aerie-posts {
   width: 100%;
@@ -1085,8 +1127,8 @@ body {
 }
 
 .aerie-viewtopic-posters .poster-list,
-.aerie-viewtopic-posters>div,
-.aerie-viewtopic-posters>span {
+.aerie-viewtopic-posters > div,
+.aerie-viewtopic-posters > span {
   display: flex;
   align-items: center;
   margin: 0 !important;
@@ -1114,13 +1156,16 @@ body {
   margin-left: 0 !important;
 }
 
-/* Conteneur d’un message */
+/* ===== 16. MESSAGES ET PROFILS ==================================== */
+
+/* --- 16.1 EN-TÊTE DU MESSAGE ------------------- */
+
 .aerie-post {
   --groupColor: var(--accentClr);
   width: 100%;
   margin: 0 0 18px;
   display: grid;
-  grid-template-columns: 270px minmax(0,1fr);
+  grid-template-columns: 270px minmax(0, 1fr);
   grid-template-rows: auto auto;
   grid-template-areas: "details details" "profile message";
   align-items: stretch;
@@ -1207,6 +1252,8 @@ body {
   color: var(--textColorAccent) !important;
 }
 
+/* --- 16.2 PROFIL DE L’AUTEUR ------------------- */
+
 .aerie-post-profile {
   grid-area: profile;
   width: 270px;
@@ -1233,8 +1280,8 @@ body {
 }
 
 .aerie-profile-pseudo,
-.aerie-profile-pseudo>a,
-.aerie-profile-pseudo>span,
+.aerie-profile-pseudo > a,
+.aerie-profile-pseudo > span,
 .aerie-profile-pseudo a,
 .aerie-profile-pseudo span {
   font-family: "Limelight" !important;
@@ -1244,7 +1291,7 @@ body {
   line-height: 28px !important;
   letter-spacing: .3px !important;
   text-transform: none !important;
-  text-shadow: .35px 0 currentColor,-.35px 0 currentColor;
+  text-shadow: .35px 0 currentColor, -.35px 0 currentColor;
   white-space: normal !important;
 }
 
@@ -1348,6 +1395,8 @@ body {
   letter-spacing: .7px;
 }
 
+/* --- 16.3 CHAMPS DU PROFIL --------------------- */
+
 .post_userinfo {
   width: 100%;
   height: auto !important;
@@ -1435,6 +1484,8 @@ body {
   display: none;
 }
 
+/* --- 16.4 LIENS DE CONTACT --------------------- */
+
 .aerie-post-contact {
   width: 210px !important;
   height: auto !important;
@@ -1502,6 +1553,8 @@ body {
   margin: auto;
 }
 
+/* --- 16.5 MESSAGE ET SIGNATURE ----------------- */
+
 .aerie-post-message {
   grid-area: message;
   min-width: 0;
@@ -1545,12 +1598,14 @@ body {
   display: none !important;
 }
 
+/* --- 16.6 RÉPONSE RAPIDE ET MODÉRATION --------- */
+
 .aerie-viewtopic-actions-bottom {
   margin: 8px 0 12px;
   justify-content: space-between;
 }
 
-.aerie-viewtopic-actions-bottom>.pagination {
+.aerie-viewtopic-actions-bottom > .pagination {
   margin: auto;
 }
 
@@ -1575,6 +1630,8 @@ body {
 .aerie-quickmod .quickmod {
   border: 0;
 }
+
+/* --- 16.7 IMAGES DES ONGLETS PAR GROUPE -------- */
 
 .aerie-post.group-atropos .tab1 {
   background-image: url("URL-ATROPOS-1") !important;
@@ -1612,9 +1669,10 @@ body {
   background-image: url("URL-LACHESIS-3") !important;
 }
 
-/* ===== 14. HUB / QEEL ==================================================== */
+/* ===== 17. QUI EST EN LIGNE ? ===================================== */
 
-/* Conteneur du QEEL */
+/* --- 17.1 DISPOSITION GÉNÉRALE ----------------- */
+
 .aerie-qeel,
 .aerie-qeel * {
   box-sizing: border-box;
@@ -1653,7 +1711,7 @@ body {
   justify-content: center;
   background: var(--neutral);
   color: var(--accentClr);
-  font: 25px Garamond,serif;
+  font: 25px Garamond, serif;
   text-align: center;
 }
 
@@ -1683,8 +1741,7 @@ body {
   width: 460px;
 }
 
-
-/* ----- COLONNE GAUCHE --------------------------------------------------- */
+/* --- 17.2 COLONNE GAUCHE ----------------------- */
 
 /* Crédits */
 .aerie-qeel_disclaimer {
@@ -1737,7 +1794,7 @@ body {
 }
 
 .aerie-qeel_stat strong {
-  font: 20px/18px Garamond,serif;
+  font: 20px/18px Garamond, serif;
 }
 
 .aerie-qeel_stat span {
@@ -1747,8 +1804,7 @@ body {
   font-variant-caps: all-small-caps;
 }
 
-
-/* ----- COLONNE CENTRALE ------------------------------------------------- */
+/* --- 17.3 COLONNE CENTRALE --------------------- */
 
 /* Dernier membre inscrit */
 .aerie-qeel_welcome {
@@ -1771,7 +1827,7 @@ body {
 .aerie-qeel_newuser {
   display: block;
   color: var(--accentClr);
-  font: 29px/32px Garamond,serif;
+  font: 29px/32px Garamond, serif;
 }
 
 .aerie-qeel_newuser:hover {
@@ -1808,7 +1864,7 @@ body {
   border-color: var(--accentClrAlt);
 }
 
-/* Membres connectés ces dernières 92 heures */
+/* Connexions des 92 dernières heures */
 .aerie-qeel_recent {
   width: 460px;
   height: 94px;
@@ -1856,8 +1912,7 @@ body {
   text-align: center;
 }
 
-
-/* ----- COLONNE DROITE --------------------------------------------------- */
+/* --- 17.4 COLONNE DROITE ----------------------- */
 
 /* Discord */
 .aerie-qeel_discord {
@@ -1947,7 +2002,8 @@ body {
   font-weight: 600;
 }
 
-/* Groupes */
+/* --- 17.5 GROUPES ------------------------------ */
+
 .aerie-qeel_groups {
   width: 220px;
   margin-top: 8px;
@@ -1998,7 +2054,9 @@ body {
   color: #171717 !important;
 }
 
-/* ===== 15. CONNEXION RAPIDE ============================================== */
+/* ===== 18. CONNEXION RAPIDE ======================================= */
+
+/* --- 18.1 FORMULAIRE --------------------------- */
 
 .quick-login,
 .quick-login * {
@@ -2019,7 +2077,7 @@ body {
 .quick-login .user_login_form {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(220px,1fr) minmax(220px,1fr) 190px auto;
+  grid-template-columns: minmax(220px, 1fr) minmax(220px, 1fr) 190px auto;
   gap: 20px;
   align-items: end;
 }
@@ -2062,6 +2120,8 @@ body {
   cursor: text;
 }
 
+/* --- 18.2 CONNEXION AUTOMATIQUE ---------------- */
+
 .quick-login .quick-login_auto {
   min-width: 0;
   height: 32px;
@@ -2097,6 +2157,8 @@ body {
   cursor: pointer;
 }
 
+/* --- 18.3 BOUTON DE CONNEXION ------------------ */
+
 .quick-login .quick-login_submit,
 .quick-login input[type="submit"] {
   display: block !important;
@@ -2119,7 +2181,7 @@ body {
   cursor: pointer;
 }
 
-.quick-login :is(.quick-login_submit,input[type="submit"]):hover {
+.quick-login :is(.quick-login_submit, input[type="submit"]):hover {
   filter: brightness(1.08);
 }
 
@@ -2127,65 +2189,10 @@ body {
   display: none !important;
 }
 
-/* ===== 16. SIDEBAR ANOAN ================================================= */
+/* ===== 19. ONGLETS DES PROFILS ==================================== */
 
-/* Conteneur du panneau latéral */
-.anoan-sidebar {
-  position: fixed;
-  top: 42px;
-  right: 0;
-  z-index: 998;
-  width: 300px;
-  height: calc(100vh - 42px);
-  background: var(--neutral);
-  border-left: 1px solid var(--borderClr);
-  box-shadow: -4px 0 12px rgba(0,0,0,.08);
-  transform: translateX(295px);
-  transition: transform .25s ease;
-}
+/* --- 19.1 ONGLETS DU PROFIL -------------------- */
 
-.anoan-sidebar.is-open {
-  transform: translateX(0);
-}
-
-/* Contenu défilant */
-.anoan-sidebar_inner {
-  width: 100%;
-  height: 100%;
-  padding: 20px;
-  overflow-y: auto;
-  box-sizing: border-box;
-}
-
-/* Bouton d’ouverture et de fermeture */
-.anoan-sidebar_toggle {
-  position: absolute;
-  top: 20px;
-  left: -42px;
-  width: 42px;
-  height: 42px;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--neutral);
-  color: var(--textColorAccent);
-  border: 1px solid var(--borderClr);
-  border-right: 0;
-  border-radius: 6px 0 0 6px;
-  font-family: var(--font);
-  font-size: 20px;
-  cursor: pointer;
-}
-
-.anoan-sidebar_toggle:hover,
-.anoan-sidebar.is-open .anoan-sidebar_toggle {
-  color: var(--accentClr);
-}
-
-/* ===== 17. ONGLETS DES PROFILS =========================================== */
-
-/* Conteneur des onglets du profil */
 .profilsonglets-anoan {
   width: 100%;
   margin-top: 10px;
@@ -2195,7 +2202,7 @@ body {
 .profilsonglets-anoan_tabs {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 6px;
   margin-bottom: 6px;
 }
@@ -2229,7 +2236,7 @@ body {
   border-color: var(--accentClr) !important;
 }
 
-/* Conteneur des contenus */
+/* Cadre des onglets */
 .profilsonglets-anoan_contents {
   width: 100%;
 }
@@ -2250,7 +2257,7 @@ body {
   display: block;
 }
 
-/* Conteneur des contenus */
+/* Cadre des onglets */
 .profilsonglets-anoan_contents {
   width: 100%;
   min-height: 0;
@@ -2268,6 +2275,8 @@ body {
 .profilsonglets-anoan_content.selected {
   display: block;
 }
+
+/* --- 19.2 IMAGES DES ONGLETS PAR GROUPE -------- */
 
 .profile-group-moderateurs {
   --profileTab1: url("https://i.pinimg.com/736x/0d/18/b5/0d18b50d2297e96742fb1ae442aac3f9.jpg");
@@ -2314,7 +2323,8 @@ body {
   background-image: var(--profileTab3) !important;
 }
 
-/* Conteneur des onglets du profil */
+/* --- 19.3 DIMENSIONS ET APPARENCE -------------- */
+
 .profilsonglets-anoan {
   width: 210px;
   height: auto !important;
@@ -2322,16 +2332,14 @@ body {
   overflow: visible !important;
 }
 
-/* Barre des trois onglets */
 .profilsonglets-anoan_tabs {
   width: 100%;
   margin: 0 0 8px;
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
-/* Un onglet du profil */
 .profilsonglets-anoan_tab {
   position: relative;
   width: 100%;
@@ -2363,7 +2371,8 @@ body {
   transform: none;
 }
 
-/* Conteneur des contenus */
+/* --- 19.4 CONTENU DES ONGLETS ------------------ */
+
 .profilsonglets-anoan_contents {
   width: 210px;
   height: auto !important;
@@ -2377,7 +2386,6 @@ body {
   text-align: left;
 }
 
-/* Contenu d’un onglet */
 .profilsonglets-anoan_content {
   display: none;
   width: 100%;
@@ -2392,23 +2400,23 @@ body {
   display: block;
 }
 
+/* ===== 20. ONGLETS LOFS =========================================== */
 
-/* ===== 18. ONGLETS LOFS ================================================== */
+/* --- 20.1 BOUTONS ET CONTENU ------------------- */
 
-/* Conteneur des onglets */
 .onglets-lofs {
   width: 100%;
   margin: 0 auto;
   box-sizing: border-box;
 }
 
-.onglets-lofs>br,
-.onglets-lofs>input[type="radio"] {
+.onglets-lofs > br,
+.onglets-lofs > input[type="radio"] {
   display: none !important;
 }
 
 /* Apparence générale des boutons */
-.onglets-lofs>label {
+.onglets-lofs > label {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2419,7 +2427,7 @@ body {
   border: 2px solid var(--borderClr);
   border-radius: 6px;
   color: var(--textColor);
-  font-family: Garamond,serif;
+  font-family: Garamond, serif;
   font-size: 18px;
   font-weight: 400;
   font-variant-caps: normal;
@@ -2427,17 +2435,17 @@ body {
   text-align: center;
   white-space: nowrap;
   cursor: pointer;
-  transition: background .25s,border-color .25s,color .25s;
+  transition: background .25s, border-color .25s, color .25s;
 }
 
 /* Onglet au survol */
-.onglets-lofs>label:hover {
+.onglets-lofs > label:hover {
   background: var(--neutralDark);
   color: var(--textColorAccent);
 }
 
 /* Onglet actif */
-.onglets-lofs>input:checked+label {
+.onglets-lofs > input:checked+label {
   background: var(--neutralDark);
   border-color: var(--accentClrDark);
   color: var(--textColorAccent);
@@ -2460,11 +2468,12 @@ body {
 }
 
 /* Contenu de l'onglet actif */
-.onglets-lofs>input:checked+label+.onglets-lofs-content {
+.onglets-lofs > input:checked+label+.onglets-lofs-content {
   display: block;
 }
 
-/* Onglets horizontaux */
+/* --- 20.2 ONGLETS HORIZONTAUX ------------------ */
+
 .onglets-lofs.horizontal {
   display: flex;
   flex-wrap: wrap;
@@ -2473,7 +2482,7 @@ body {
   gap: 10px;
 }
 
-.onglets-lofs.horizontal>label {
+.onglets-lofs.horizontal > label {
   flex: 0 0 auto;
   width: auto;
   min-width: 60px;
@@ -2482,24 +2491,25 @@ body {
   font-size: 28px;
 }
 
-.onglets-lofs.horizontal>.onglets-lofs-content {
+.onglets-lofs.horizontal > .onglets-lofs-content {
   flex: 0 0 100%;
   order: 100;
   width: 100%;
   height: auto;
 }
 
-/* Onglets verticaux */
+/* --- 20.3 ONGLETS VERTICAUX -------------------- */
+
 .onglets-lofs.vertical {
   display: grid;
-  grid-template-columns: 160px minmax(0,1fr);
+  grid-template-columns: 160px minmax(0, 1fr);
   grid-template-rows: auto;
   column-gap: 18px;
   align-items: start;
 }
 
 /* Boutons verticaux */
-.onglets-lofs.vertical>label {
+.onglets-lofs.vertical > label {
   grid-column: 1;
   grid-row: 1;
   justify-self: center;
@@ -2507,56 +2517,56 @@ body {
   width: 160px;
   height: 44px;
   min-height: 44px;
-  margin-top: calc(var(--onglet-position,0)*52px);
+  margin-top: calc(var(--onglet-position, 0)*52px);
   padding: 6px 10px;
   border-radius: 0 6px 12px 0;
   font-size: 17px;
   font-weight: 400;
 }
 
-/* Position des boutons : 10 maximum */
-.onglets-lofs.vertical>label:nth-of-type(1) {
+/* Une ligne par onglet, jusqu’à dix onglets */
+.onglets-lofs.vertical > label:nth-of-type(1) {
   --onglet-position: 0;
 }
 
-.onglets-lofs.vertical>label:nth-of-type(2) {
+.onglets-lofs.vertical > label:nth-of-type(2) {
   --onglet-position: 1;
 }
 
-.onglets-lofs.vertical>label:nth-of-type(3) {
+.onglets-lofs.vertical > label:nth-of-type(3) {
   --onglet-position: 2;
 }
 
-.onglets-lofs.vertical>label:nth-of-type(4) {
+.onglets-lofs.vertical > label:nth-of-type(4) {
   --onglet-position: 3;
 }
 
-.onglets-lofs.vertical>label:nth-of-type(5) {
+.onglets-lofs.vertical > label:nth-of-type(5) {
   --onglet-position: 4;
 }
 
-.onglets-lofs.vertical>label:nth-of-type(6) {
+.onglets-lofs.vertical > label:nth-of-type(6) {
   --onglet-position: 5;
 }
 
-.onglets-lofs.vertical>label:nth-of-type(7) {
+.onglets-lofs.vertical > label:nth-of-type(7) {
   --onglet-position: 6;
 }
 
-.onglets-lofs.vertical>label:nth-of-type(8) {
+.onglets-lofs.vertical > label:nth-of-type(8) {
   --onglet-position: 7;
 }
 
-.onglets-lofs.vertical>label:nth-of-type(9) {
+.onglets-lofs.vertical > label:nth-of-type(9) {
   --onglet-position: 8;
 }
 
-.onglets-lofs.vertical>label:nth-of-type(10) {
+.onglets-lofs.vertical > label:nth-of-type(10) {
   --onglet-position: 9;
 }
 
 /* Trait décoratif */
-.onglets-lofs.vertical>label::after {
+.onglets-lofs.vertical > label::after {
   content: "";
   display: block;
   width: 25px;
@@ -2567,33 +2577,33 @@ body {
 }
 
 /* Trait de l'onglet actif */
-.onglets-lofs.vertical>input:checked+label::after {
+.onglets-lofs.vertical > input:checked+label::after {
   background: var(--accentClrDark);
 }
 
 /* Contenu vertical */
-.onglets-lofs.vertical>.onglets-lofs-content {
+.onglets-lofs.vertical > .onglets-lofs-content {
   grid-column: 2;
   grid-row: 1;
   width: 100%;
   align-self: start;
 }
 
-/* Adaptation aux petits conteneurs */
+/* --- 20.4 PETITS ÉCRANS ------------------------ */
+
 @media (max-width: 480px) {
   .onglets-lofs.vertical {
-    grid-template-columns: 120px minmax(0,1fr);
+    grid-template-columns: 120px minmax(0, 1fr);
     column-gap: 12px;
   }
 
-  .onglets-lofs.vertical>label {
+  .onglets-lofs.vertical > label {
     width: 120px;
     font-size: 15px;
   }
 
-  .onglets-lofs.vertical>label::after {
+  .onglets-lofs.vertical > label::after {
     width: 15px;
     flex-basis: 15px;
   }
 }
-
