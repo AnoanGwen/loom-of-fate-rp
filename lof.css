@@ -398,7 +398,7 @@ body {
   padding: 6px;
   box-sizing: content-box;
   background: var(--neutral);
-  border: 15px solid var(--accentClr);
+  border: 8px solid var(--accentClr);
   border-radius: 50%;
   overflow: hidden;
 }
