@@ -585,7 +585,7 @@ body {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
+  gap: 14px;
   align-items: start;
   font-size: 0;
 }
