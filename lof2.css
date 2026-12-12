@@ -1,9 +1,10 @@
-/* ===== 19. PAGETAB ======================================================== */
+/* ===== 21. SUJETS EN ONGLETS (PAGETAB) ============================ */
 
-/* Conteneur des messages */
+/* --- 21.1 DISPOSITION DES MESSAGES ------------- */
+
 .aerie-posts.page-tab {
   display: grid;
-  grid-template-columns: 200px minmax(0,1fr);
+  grid-template-columns: 200px minmax(0, 1fr);
   column-gap: 15px;
   row-gap: 8px;
   align-items: start;
@@ -11,30 +12,31 @@
 }
 
 /* Titre du sujet */
-.aerie-posts.page-tab>.aerie-viewtopic-title {
-  grid-column: 1/-1;
+.aerie-posts.page-tab > .aerie-viewtopic-title {
+  grid-column: 1 / -1;
 }
 
 /* Messages transformés en onglets */
-.aerie-posts.page-tab>.aerie-post {
+.aerie-posts.page-tab > .aerie-post {
   display: block;
   min-width: 0;
   margin: 0;
 }
 
-/* Suppression des éléments inutiles */
-.aerie-posts.page-tab>.aerie-post .aerie-post-profile,
-.aerie-posts.page-tab>.aerie-post .post_signature {
+/* Masquer le profil et la signature */
+.aerie-posts.page-tab > .aerie-post .aerie-post-profile,
+.aerie-posts.page-tab > .aerie-post .post_signature {
   display: none;
 }
 
-/* Boutons d'édition visibles lorsque l'option est décochée */
-.aerie-posts.page-tab:not(.clear)>.aerie-post .aerie-post-details {
+/* Boutons d’édition visibles par défaut */
+.aerie-posts.page-tab:not(.clear) > .aerie-post .aerie-post-details {
   display: flex;
 }
 
-/* Message contenant les boutons */
-.aerie-posts.page-tab>.aerie-post:has(button[onglet]) {
+/* --- 21.2 MENU DES ONGLETS --------------------- */
+
+.aerie-posts.page-tab > .aerie-post:has(button[onglet]) {
   grid-column: 1;
   grid-row: 2;
   align-self: start;
@@ -44,13 +46,13 @@
   overflow: visible;
 }
 
-/* Contenu du message contenant les boutons */
-.aerie-posts.page-tab>.aerie-post:has(button[onglet]) .aerie-post-message {
+/* Disposition des boutons */
+.aerie-posts.page-tab > .aerie-post:has(button[onglet]) .aerie-post-message {
   padding: 0;
   background: transparent;
 }
 
-.aerie-posts.page-tab>.aerie-post:has(button[onglet]) .aerie-post-content {
+.aerie-posts.page-tab > .aerie-post:has(button[onglet]) .aerie-post-content {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -71,13 +73,13 @@
   border: 2px solid var(--borderClr);
   border-radius: 0 6px 12px 0;
   color: var(--textColor);
-  font-family: Garamond,serif;
+  font-family: Garamond, serif;
   font-size: 19px;
   font-weight: 400;
   text-transform: none;
   text-align: center;
   cursor: pointer;
-  transition: background .25s,border-color .25s,color .25s;
+  transition: background .25s, border-color .25s, color .25s;
 }
 
 /* Trait décoratif */
@@ -107,8 +109,9 @@
   background: var(--accentClrDark);
 }
 
-/* Messages contenant les contenus */
-.aerie-posts.page-tab>.aerie-post:has(div[onglet]) {
+/* --- 21.3 CONTENU DES ONGLETS ------------------ */
+
+.aerie-posts.page-tab > .aerie-post:has(div[onglet]) {
   display: none;
   grid-column: 2;
   grid-row: 2;
@@ -119,30 +122,31 @@
 }
 
 /* Message actif */
-.aerie-posts.page-tab>.aerie-post:has(div[onglet]).active {
+.aerie-posts.page-tab > .aerie-post:has(div[onglet]).active {
   display: block;
 }
 
 /* Contenu actif */
-.aerie-posts.page-tab>.aerie-post:has(div[onglet]) .aerie-post-message {
+.aerie-posts.page-tab > .aerie-post:has(div[onglet]) .aerie-post-message {
   padding: 20px;
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
 }
 
-/* Suppression des marges inutiles */
-.aerie-posts.page-tab>.aerie-post:has(div[onglet]) .aerie-post-content {
+/* Marges du message */
+.aerie-posts.page-tab > .aerie-post:has(div[onglet]) .aerie-post-content {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-/* Mode désactivé : rétablit les messages ordinaires */
-.aerie-posts:not(.page-tab)>.aerie-post {
+/* Affichage classique sans PageTab */
+.aerie-posts:not(.page-tab) > .aerie-post {
   display: grid;
 }
 
-/* Options administrateur */
+/* --- 21.4 OPTIONS D’ADMINISTRATION ------------- */
+
 .page-tab-options {
   display: flex;
   flex-wrap: wrap;
@@ -166,23 +170,24 @@
   margin: 0;
 }
 
-/* Option : masquer les boutons d'édition */
-.aerie-posts.page-tab.clear>.aerie-post .aerie-post-details {
+/* Masquer les boutons d’édition */
+.aerie-posts.page-tab.clear > .aerie-post .aerie-post-details {
   display: none;
 }
 
-/* Affichage sur les petits écrans */
+/* --- 21.5 PETITS ÉCRANS ------------------------ */
+
 @media (max-width: 650px) {
   .aerie-posts.page-tab {
-    grid-template-columns: minmax(0,1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .aerie-posts.page-tab>.aerie-post:has(button[onglet]) {
+  .aerie-posts.page-tab > .aerie-post:has(button[onglet]) {
     grid-column: 1;
     grid-row: 2;
   }
 
-  .aerie-posts.page-tab>.aerie-post:has(button[onglet]) .aerie-post-content {
+  .aerie-posts.page-tab > .aerie-post:has(button[onglet]) .aerie-post-content {
     flex-direction: row;
     flex-wrap: wrap;
   }
@@ -192,15 +197,15 @@
     min-width: 120px;
   }
 
-  .aerie-posts.page-tab>.aerie-post:has(div[onglet]) {
+  .aerie-posts.page-tab > .aerie-post:has(div[onglet]) {
     grid-column: 1;
     grid-row: 3;
   }
 }
 
+/* ===== 22. FORMULAIRE DES MESSAGES ================================ */
 
-
-/* ===== 20. REPARATION FORMULAIRE DES MESSAGES ======================================== */
+/* --- 22.1 TITRE ET DESCRIPTION ----------------- */
 
 #postingbox input[name="subject"] {
   width: 100% !important;
@@ -215,7 +220,7 @@
 
 #postingbox .message-edition {
   display: grid !important;
-  grid-template-columns: 220px minmax(0,1fr) !important;
+  grid-template-columns: 220px minmax(0, 1fr) !important;
   column-gap: 15px;
   row-gap: 10px;
   align-items: start;
@@ -223,11 +228,12 @@
   min-width: 0;
 }
 
-#postingbox .message-edition>.u-space-between {
+#postingbox .message-edition > .u-space-between {
   display: contents !important;
 }
 
-/* Bloc des smileys */
+/* --- 22.2 SMILEYS ------------------------------ */
+
 #postingbox #smileyContainer {
   grid-column: 1;
   grid-row: 1;
@@ -243,7 +249,8 @@
   height: auto;
 }
 
-/* Éditeur de texte */
+/* --- 22.3 ÉDITEUR DE TEXTE --------------------- */
+
 #postingbox #message-box {
   grid-column: 2;
   grid-row: 1;
@@ -268,15 +275,17 @@
 }
 
 #postingbox .message-edition .post-param {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
   grid-row: 2;
   width: 100% !important;
   margin: 0;
 }
 
+/* --- 22.4 PETITS ÉCRANS ------------------------ */
+
 @media (max-width: 650px) {
   #postingbox .message-edition {
-    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 
   #postingbox #smileyContainer {
@@ -296,9 +305,10 @@
     grid-row: 3;
   }
 }
-/* ===== 21. LISTE DES MEMBRES ============================================== */
+/* ===== 23. LISTE DES MEMBRES ====================================== */
 
-/* Conteneur général */
+/* --- 23.1 GRILLE DES MEMBRES ------------------- */
+
 .anoan-memberlist {
   padding: 15px;
 }
@@ -306,7 +316,7 @@
 /* Grille des membres */
 .anoan-memberlist .userlist {
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: 1fr;
   gap: 15px;
   align-items: stretch;
@@ -331,7 +341,8 @@
   border-radius: 6px;
 }
 
-/* Pseudo */
+/* --- 23.2 INFORMATIONS DU MEMBRE --------------- */
+
 .anoan-memberlist .userlist_pseudo {
   display: block;
   flex: none;
@@ -341,7 +352,7 @@
   margin: 0;
   padding: 0;
   color: inherit;
-  font-family: Limelight,serif;
+  font-family: Limelight, serif;
   font-size: 21px;
   font-weight: 400;
   font-variant: normal;
@@ -379,7 +390,8 @@
   text-align: center;
 }
 
-/* Contacts */
+/* --- 23.3 CONTACTS ----------------------------- */
+
 .anoan-memberlist .userlist_contact {
   display: flex;
   justify-content: center;
@@ -408,7 +420,8 @@
   color: var(--accentClrAlt) !important;
 }
 
-/* Cadre de l'avatar */
+/* --- 23.4 AVATAR ------------------------------- */
+
 .anoan-memberlist .userlist_avatar {
   display: block;
   flex: none;
@@ -440,14 +453,16 @@
   border-radius: 4px;
 }
 
-/* Pagination */
+/* --- 23.5 PAGINATION --------------------------- */
+
 .anoan-memberlist-pagination {
   margin-top: 20px;
   text-align: center;
 }
-/* ===== 22. AFFICHAGE DU PROFIL =========================================== */
+/* ===== 24. AFFICHAGE DU PROFIL ==================================== */
 
-/* Conteneur général */
+/* --- 24.1 CADRE DU PROFIL ---------------------- */
+
 .aerie-profile-page,
 .aerie-profile-page * {
   box-sizing: border-box;
@@ -466,8 +481,7 @@
   text-decoration: none;
 }
 
-
-/* ----- BANDEAU DU PERSONNAGE -------------------------------------------- */
+/* --- 24.2 BANDEAU DU PERSONNAGE ---------------- */
 
 .aerie-profile-page .aerie-profile-title {
   display: flex;
@@ -508,8 +522,7 @@
   background: var(--accentClr);
 }
 
-
-/* ----- STRUCTURE GÉNÉRALE ----------------------------------------------- */
+/* --- 24.3 STRUCTURE GÉNÉRALE ------------------- */
 
 /* Grille principale */
 .aerie-profile-page .aerie-profile-layout {
@@ -568,8 +581,7 @@
   text-align: center;
 }
 
-
-/* ----- CHAMPS DE PROFIL ------------------------------------------------- */
+/* --- 24.4 CHAMPS DE PROFIL --------------------- */
 
 /* Conteneur des champs */
 .aerie-profile-fields {
@@ -669,8 +681,7 @@
   color: var(--accentClrAlt);
 }
 
-
-/* ----- COLONNE GAUCHE --------------------------------------------------- */
+/* --- 24.5 COLONNE GAUCHE ----------------------- */
 
 /* Cadre du joueur */
 .aerie-profile-player {
@@ -751,8 +762,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   color: var(--accentClrAlt);
 }
 
-
-/* ----- COLONNE CENTRALE ------------------------------------------------- */
+/* --- 24.6 COLONNE CENTRALE --------------------- */
 
 /* Informations du personnage */
 .aerie-profile-character {
@@ -772,7 +782,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   min-height: 0;
 }
 
-/* Warnings */
+/* Avertissements */
 .aerie-profile-warnings {
   width: 100%;
   height: 159px;
@@ -795,7 +805,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   border: 0;
 }
 
-/* Conteneurs individuels des contacts */
+/* Chaque contact */
 .aerie-profile-page .aerie-profile-contacts > div {
   display: flex;
   flex: none;
@@ -807,7 +817,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   padding: 0;
 }
 
-/* Conteneurs internes de Forumactif */
+/* Blocs ajoutés par Forumactif */
 .aerie-profile-page .aerie-profile-contacts field,
 .aerie-profile-page .aerie-profile-contacts .field_uneditable {
   display: block;
@@ -848,8 +858,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   display: none;
 }
 
-
-/* ----- COLONNE DROITE --------------------------------------------------- */
+/* --- 24.7 COLONNE DROITE ----------------------- */
 
 /* Disposition de la colonne */
 .aerie-profile-right {
@@ -925,14 +934,13 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   border-radius: 6px;
 }
 
-/* Rang et statut : absents de la maquette */
+/* Masquer le rang et le statut */
 .aerie-profile-page .aerie-profile-rank,
 .aerie-profile-page .aerie-profile-online {
   display: none;
 }
 
-
-/* ----- COULEURS DES GROUPES --------------------------------------------- */
+/* --- 24.8 COULEURS DES GROUPES ----------------- */
 
 .aerie-profile-page.group-atropos {
   --groupColor: var(--atropos);
@@ -955,8 +963,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   color: var(--groupColor) !important;
 }
 
-
-/* ----- ÉLÉMENTS COMPLÉMENTAIRES ------------------------------------------ */
+/* --- 24.9 ÉLÉMENTS COMPLÉMENTAIRES ------------- */
 
 /* Champs non classés */
 .aerie-profile-source {
@@ -998,9 +1005,9 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 .aerie-profile-moderation:empty {
   display: none;
 }
-/* ----- AJUSTEMENT DES PROPORTIONS --------------------------------------- */
+/* --- 24.10 AJUSTEMENT DES PROPORTIONS ---------- */
 
-/* Élargissement de la fenêtre du profil */
+/* Largeur du profil */
 .aerie-profile-page {
   width: 960px !important;
   max-width: var(--forumSize) !important;
@@ -1033,7 +1040,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   height: 165px;
 }
 
-/* Warnings */
+/* Avertissements */
 .aerie-profile-warnings {
   height: 165px;
 }
@@ -1050,8 +1057,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   justify-content: center;
 }
 
-
-/* ----- COULEURS ET LISIBILITÉ ------------------------------------------- */
+/* --- 24.11 COULEURS ET LISIBILITÉ -------------- */
 
 /* Titres des cadres */
 .aerie-profile-page .aerie-profile-heading {
