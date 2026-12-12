@@ -1099,7 +1099,7 @@ body {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  background: var(--neutral);
+  background: var(--body);
   border: 2px solid var(--borderClr);
   border-radius: 6px;
   color: var(--accentClr) !important;
