@@ -315,7 +315,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 15px;
-  background: var(--body);
+  background: var(--neutral);
 }
 
 .aerie-cate-title {
