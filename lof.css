@@ -218,7 +218,7 @@ body {
   top: 50%;
   transform: translate(-50%, -50%);
   color: var(--accentClr);
-  font-size: 25px;
+  font-size: 14px;
   line-height: 1;
   font-weight: 400;
   pointer-events: none;
