@@ -1263,7 +1263,7 @@ body {
   min-height: 0 !important;
   padding: 15px 29px 18px;
   box-sizing: border-box;
-  background: var(--neutral);
+  background: var(--body);
   border-right: 2px solid var(--borderClr);
   text-align: center;
   align-self: stretch;
@@ -1563,7 +1563,7 @@ body {
   height: auto !important;
   padding: 25px 30px 25px 36px;
   box-sizing: border-box;
-  background: var(--neutral);
+  background: var(--body);
   color: var(--textColor);
   font-size: var(--normal-size);
   line-height: 1.6;
