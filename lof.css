@@ -1264,7 +1264,6 @@ body {
   padding: 15px 29px 18px;
   box-sizing: border-box;
   background: var(--body);
-  border-right: 2px solid var(--borderClr);
   text-align: center;
   align-self: stretch;
   overflow: visible !important;
