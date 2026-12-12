@@ -2044,16 +2044,6 @@ body {
   background: var(--lachesis) !important;
 }
 
-[data-color-scheme="light"] .aerie-qeel_group,
-[data-color-scheme="light"] .aerie-qeel_group * {
-  color: #FFFFFF !important;
-}
-
-[data-color-scheme="dark"] .aerie-qeel_group,
-[data-color-scheme="dark"] .aerie-qeel_group * {
-  color: #171717 !important;
-}
-
 /* ===== 18. CONNEXION RAPIDE ======================================= */
 
 /* --- 18.1 FORMULAIRE --------------------------- */
