@@ -1696,7 +1696,8 @@ body {
 .aerie-qeel_main {
   width: 960px;
   height: 415px;
-  padding-top: 6px;
+  padding: 3px;
+  border-radius:12px;
   background: var(--body);
 }
 
@@ -1712,6 +1713,7 @@ body {
   color: var(--accentClr);
   font: 25px "Limelight";
   text-align: center;
+  border-radius:12px;
 }
 
 /* Organisation des colonnes */
