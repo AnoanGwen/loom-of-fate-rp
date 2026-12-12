@@ -1685,7 +1685,6 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: url("https://img.magnific.com/photos-gratuite/texture-metal-raye_1048-10281.jpg?semt=ais_hybrid&w=740&q=80") center/cover no-repeat;
   color: var(--textColor);
   font-family: var(--font);
 }
