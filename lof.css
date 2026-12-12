@@ -1903,7 +1903,6 @@ body {
   margin: 0;
   padding: 3px 8px;
   background: var(--accentClr);
-  border: 2px solid var(--borderClr);
   border-radius: 6px;
   color: #171717;
   font-size: 16px;
