@@ -158,7 +158,7 @@
   grid-template-areas: "last stats content" "last sub sub";
   gap: 10px 20px;
   align-items: stretch;
-  background: var(--neutral);
+  background: var(--body);
   border: 2px solid var(--borderClr);
   border-radius: 12px;
 }
