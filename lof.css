@@ -359,7 +359,7 @@ body {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: var(--textColorAccent) !important;
+  color: var(--accentClrDark) !important;
   font-family: "Limelight",serif !important;
   font-size: 30px !important;
   font-weight: 400 !important;
