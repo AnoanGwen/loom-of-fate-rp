@@ -1746,6 +1746,7 @@ body {
 .aerie-qeel_disclaimer {
   width: 200px;
   margin-top: 10px;
+  margin-left:15px;
   padding: 8px;
   background: var(--neutral);
   border: 2px solid var(--borderClr);
@@ -1773,7 +1774,7 @@ body {
 /* Statistiques */
 .aerie-qeel_stats {
   width: 200px;
-  margin-top: 45px;
+  margin-top: 16px;
   display: flex;
   justify-content: center;
   gap: 25px;
