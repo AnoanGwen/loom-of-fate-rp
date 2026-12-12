@@ -2588,22 +2588,3 @@ body {
   width: 100%;
   align-self: start;
 }
-
-/* --- 20.4 PETITS ÉCRANS ------------------------ */
-
-@media (max-width: 480px) {
-  .onglets-lofs.vertical {
-    grid-template-columns: 120px minmax(0, 1fr);
-    column-gap: 12px;
-  }
-
-  .onglets-lofs.vertical > label {
-    width: 120px;
-    font-size: 15px;
-  }
-
-  .onglets-lofs.vertical > label::after {
-    width: 15px;
-    flex-basis: 15px;
-  }
-}
