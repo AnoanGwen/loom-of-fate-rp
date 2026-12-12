@@ -341,7 +341,7 @@ body {
   width: 150px;
   height: 2px;
   flex: 0 0 150px;
-  background: var(--accentClr);
+  background: var(--accentClrDark);
 }
 
 .aerie-cate-star {
@@ -359,7 +359,7 @@ body {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: var(--accentClrDark) !important;
+  color: var(--accentClr) !important;
   font-family: "Limelight",serif !important;
   font-size: 30px !important;
   font-weight: 400 !important;
