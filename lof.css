@@ -1746,7 +1746,6 @@ body {
 .aerie-qeel_disclaimer {
   width: 200px;
   margin-top: 10px;
-  margin-left:15px;
   padding: 8px;
   background: var(--neutral);
   border: 2px solid var(--borderClr);
@@ -1843,9 +1842,10 @@ body {
   height: 116px;
   margin-top: -58px;
   background: var(--categoryImg) center/cover no-repeat;
-  border: 2px solid var(--accentClr);
+  border: 5px solid var(--accentClr);
   border-radius: 50%;
   overflow: hidden;
+  padding:6px;
 }
 
 .aerie-qeel_newavatar img {
