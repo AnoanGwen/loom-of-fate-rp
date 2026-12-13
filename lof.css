@@ -104,6 +104,20 @@
   overflow: auto;
 }
 
+/* Changement de thème sans flash sur les titres */
+.aerie-cate-title,
+.aerie-cate-title *,
+.aerie-forum_title,
+.aerie-forum_title *,
+.aerie-forum-page-title,
+.aerie-forum-page-title *,
+.aerie-topic_titlebar,
+.aerie-topic_titlebar *,
+.aerie-viewtopic-title,
+.aerie-viewtopic-title * {
+  transition: none !important;
+}
+
 /* --- 11.2 BOUTONS ET BARRE D’ACTIONS ----------- */
 
 :is(
