@@ -303,7 +303,8 @@ body {
   background: var(--header) center/cover no-repeat !important;
   border-radius: 12px !important;
   overflow: hidden;
-  border: 6px solid var(--body);
+  border: 8px solid var(--body);
+  transition: none !important;
 }
 
 #header img {
