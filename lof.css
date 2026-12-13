@@ -1762,7 +1762,7 @@ body {
 
 /* Crédits */
 .aerie-qeel_disclaimer {
-  width: 200px;
+  width: 100%;
   margin-top: 10px;
   padding: 8px;
   background: var(--neutral);
@@ -1790,7 +1790,7 @@ body {
 
 /* Statistiques */
 .aerie-qeel_stats {
-  width: 200px;
+  width: 100%;
   margin-top: 16px;
   display: flex;
   justify-content: center;
@@ -1841,14 +1841,27 @@ body {
   font-variant-caps: all-small-caps;
 }
 
+/* Pseudo du dernier inscrit */
 .aerie-qeel_newuser {
   display: block;
   color: var(--accentClr);
-  font: 29px/32px Garamond, serif;
+  text-align: center;
+}
+
+.aerie-qeel_newuser,
+.aerie-qeel_newuser a,
+.aerie-qeel_newuser span,
+.aerie-qeel_newuser strong {
+  font-family: "Limelight", serif !important;
+  font-size: 26px !important;
+  font-weight: 400 !important;
+  line-height: 32px !important;
+  font-variant-caps: normal !important;
+  text-transform: none !important;
 }
 
 .aerie-qeel_newuser:hover {
-  color: var(--accentClrAlt);
+  filter: brightness(1.1);
 }
 
 /* Avatar du dernier inscrit */
@@ -1972,9 +1985,22 @@ body {
 
 /* Titre des membres connectés */
 .aerie-qeel_online .aerie-qeel_section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 5px;
   font-size: 18px;
   font-variant-caps: all-small-caps;
+  white-space: nowrap;
+}
+
+/* Trait décoratif */
+.aerie-qeel_online .aerie-qeel_section-title::after {
+  content: "";
+  display: block;
+  flex: 1;
+  height: 1px;
+  background: var(--accentClrDark);
 }
 
 /* Liste des membres connectés */
@@ -2037,10 +2063,15 @@ body {
   justify-content: space-between;
   border: 2px solid var(--borderClr);
   border-radius: 6px;
+  color: var(--textColor) !important;
   font-size: 16px;
   font-weight: 600;
   line-height: 18px;
   font-variant-caps: all-small-caps;
+}
+
+.aerie-qeel_group * {
+  color: var(--textColor) !important;
 }
 
 .aerie-qeel_group strong {
