@@ -1016,6 +1016,12 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   color: inherit !important;
 }
 
+/* Couleur native du nom du groupe */
+.aerie-profile-page:has(.aerie-profile-name .usr_grp_clr)
+.aerie-profile-group {
+  color: var(--nativeGroupColor, var(--groupColor)) !important;
+}
+
 /* --- 24.9 ÉLÉMENTS COMPLÉMENTAIRES ------------- */
 
 /* Champs non classés */
