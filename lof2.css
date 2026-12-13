@@ -17,6 +17,7 @@
 /* Titre du sujet */
 .aerie-posts.page-tab > .aerie-viewtopic-title {
   grid-column: 1 / -1;
+  background: var(--body);
 }
 
 /* Messages transformés en onglets */
@@ -71,8 +72,8 @@
 /* Image ronde */
 .aerie-pagetab-nav img.aerie-pagetab-image {
   display: block;
-  width: 80px;
-  height: 80px;
+  width: 100px;
+  height: 100px;
   margin: 0 auto;
   padding: 0;
   box-sizing: border-box;
