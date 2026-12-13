@@ -5,10 +5,13 @@
 .aerie-posts.page-tab {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
-  column-gap: 15px;
-  row-gap: 8px;
-  align-items: start;
+  column-gap: 10px;
+  row-gap: 10px;
+  align-items: stretch;
   margin-bottom: 8px;
+  padding: 20px;
+  box-sizing: border-box;
+  background: var(--body);
 }
 
 /* Titre du sujet */
@@ -29,7 +32,7 @@
   display: none;
 }
 
-/* Boutons d’édition visibles par défaut */
+/* Boutons d'édition visibles par défaut */
 .aerie-posts.page-tab:not(.clear) > .aerie-post .aerie-post-details {
   display: flex;
 }
@@ -39,23 +42,70 @@
 .aerie-posts.page-tab > .aerie-post:has(button[onglet]) {
   grid-column: 1;
   grid-row: 2;
-  align-self: start;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
+  align-self: stretch;
+  min-height: 500px;
+  background: var(--neutral);
+  border: 1px solid var(--borderClr);
+  border-radius: 6px;
   overflow: visible;
 }
 
-/* Disposition des boutons */
+/* Contenu du sommaire */
 .aerie-posts.page-tab > .aerie-post:has(button[onglet]) .aerie-post-message {
-  padding: 0;
+  width: 100%;
+  padding: 25px 15px;
+  box-sizing: border-box;
   background: transparent;
 }
 
-.aerie-posts.page-tab > .aerie-post:has(button[onglet]) .aerie-post-content {
+/* Disposition du sommaire */
+.aerie-pagetab-nav {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  font-family: var(--font);
+}
+
+/* Image du sommaire */
+.aerie-pagetab-nav img.aerie-pagetab-image {
+  display: block;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+  object-fit: cover;
+  border: 5px solid var(--body);
+  border-radius: 50%;
+}
+
+/* Titre du sommaire */
+.aerie-pagetab-title {
+  width: 100%;
+  margin: 0 0 5px;
+  color: var(--accentClrDark);
+  font-family: var(--font);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Liste des boutons */
+.aerie-pagetab-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Sauts de ligne automatiques */
+.aerie-pagetab-nav > br,
+.aerie-pagetab-buttons > br {
+  display: none;
 }
 
 /* Boutons */
@@ -63,50 +113,37 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  width: 200px;
-  min-height: 52px;
+  width: 100%;
+  min-height: 36px;
   margin: 0;
-  padding: 8px 12px;
+  padding: 5px 10px;
   box-sizing: border-box;
-  background: var(--neutralDarker);
-  border: 2px solid var(--borderClr);
-  border-radius: 0 6px 12px 0;
+  background: transparent;
+  border: 3px solid var(--body);
+  border-radius: 6px;
   color: var(--textColor);
-  font-family: Garamond, serif;
-  font-size: 19px;
+  font-family: var(--font);
+  font-size: 16px;
   font-weight: 400;
+  font-variant: normal;
   text-transform: none;
   text-align: center;
+  line-height: 1.2;
   cursor: pointer;
-  transition: background .25s, border-color .25s, color .25s;
-}
-
-/* Trait décoratif */
-.aerie-posts.page-tab button[onglet]::after {
-  content: "";
-  display: block;
-  flex: 0 0 28px;
-  height: 1px;
-  background: var(--borderClr);
+  transition: background .2s, border-color .2s, color .2s;
 }
 
 /* Survol */
 .aerie-posts.page-tab button[onglet]:hover {
-  background: var(--neutralDark);
-  color: var(--textColorAccent);
+  border-color: var(--accentClrDark);
+  color: var(--accentClr);
 }
 
 /* Bouton actif */
 .aerie-posts.page-tab button[onglet].active {
-  background: var(--neutralDark);
-  border-color: var(--accentClrDark);
-  color: var(--textColorAccent);
-  font-weight: 700;
-}
-
-.aerie-posts.page-tab button[onglet].active::after {
   background: var(--accentClrDark);
+  border-color: var(--accentClrDark);
+  color: var(--body);
 }
 
 /* --- 21.3 CONTENU DES ONGLETS ------------------ */
@@ -115,8 +152,10 @@
   display: none;
   grid-column: 2;
   grid-row: 2;
+  align-self: stretch;
   min-width: 0;
-  background: var(--neutralDark);
+  min-height: 500px;
+  background: var(--neutral);
   border: 1px solid var(--borderClr);
   border-radius: 6px;
 }
@@ -128,10 +167,11 @@
 
 /* Contenu actif */
 .aerie-posts.page-tab > .aerie-post:has(div[onglet]) .aerie-post-message {
-  padding: 20px;
-  min-width: 0;
   width: 100%;
+  min-width: 0;
+  padding: 20px;
   box-sizing: border-box;
+  background: transparent;
 }
 
 /* Marges du message */
@@ -145,7 +185,7 @@
   display: grid;
 }
 
-/* --- 21.4 OPTIONS D’ADMINISTRATION ------------- */
+/* --- 21.4 OPTIONS D'ADMINISTRATION ------------- */
 
 .page-tab-options {
   display: flex;
@@ -163,14 +203,14 @@
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  font-size: var(--little-size);
+  font-size: 14px;
 }
 
 .page-tab-options input {
   margin: 0;
 }
 
-/* Masquer les boutons d’édition */
+/* Masquer les boutons d'édition */
 .aerie-posts.page-tab.clear > .aerie-post .aerie-post-details {
   display: none;
 }
@@ -180,16 +220,19 @@
 @media (max-width: 650px) {
   .aerie-posts.page-tab {
     grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
   }
 
   .aerie-posts.page-tab > .aerie-post:has(button[onglet]) {
     grid-column: 1;
     grid-row: 2;
+    min-height: 0;
   }
 
-  .aerie-posts.page-tab > .aerie-post:has(button[onglet]) .aerie-post-content {
+  .aerie-pagetab-buttons {
     flex-direction: row;
     flex-wrap: wrap;
+    justify-content: center;
   }
 
   .aerie-posts.page-tab button[onglet] {
@@ -200,6 +243,7 @@
   .aerie-posts.page-tab > .aerie-post:has(div[onglet]) {
     grid-column: 1;
     grid-row: 3;
+    min-height: 0;
   }
 }
 
