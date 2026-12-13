@@ -32,7 +32,7 @@
   display: none;
 }
 
-/* Boutons d'édition visibles par défaut */
+/* Boutons d'édition */
 .aerie-posts.page-tab:not(.clear) > .aerie-post .aerie-post-details {
   display: flex;
 }
@@ -68,7 +68,7 @@
   font-family: var(--font);
 }
 
-/* Image du sommaire */
+/* Image ronde */
 .aerie-pagetab-nav img.aerie-pagetab-image {
   display: block;
   width: 80px;
@@ -105,7 +105,7 @@
 /* Sauts de ligne automatiques */
 .aerie-pagetab-nav > br,
 .aerie-pagetab-buttons > br {
-  display: none;
+  display: none !important;
 }
 
 /* Boutons */
@@ -133,17 +133,24 @@
   transition: background .2s, border-color .2s, color .2s;
 }
 
+/* Suppression de l'ancien trait décoratif */
+.aerie-posts.page-tab button[onglet]::after {
+  content: none !important;
+  display: none !important;
+}
+
 /* Survol */
 .aerie-posts.page-tab button[onglet]:hover {
   border-color: var(--accentClrDark);
   color: var(--accentClr);
 }
 
-/* Bouton actif */
+/* Onglet actif */
 .aerie-posts.page-tab button[onglet].active {
   background: var(--accentClrDark);
   border-color: var(--accentClrDark);
   color: var(--body);
+  font-weight: 400;
 }
 
 /* --- 21.3 CONTENU DES ONGLETS ------------------ */
@@ -203,6 +210,7 @@
   align-items: center;
   gap: 6px;
   cursor: pointer;
+  font-family: var(--font);
   font-size: 14px;
 }
 
