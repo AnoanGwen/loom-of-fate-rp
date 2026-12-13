@@ -849,8 +849,8 @@ body {
 }
 
 .aerie-forum-actions {
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 12px;
 }
 
 /* Boutons */
@@ -861,6 +861,7 @@ body {
   min-width: 0 !important;
   padding: 5px 15px !important;
   display: inline-flex !important;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
@@ -892,22 +893,23 @@ body {
   border-radius: 0 6px 12px 0 !important;
 }
 
-/* Fil d'Ariane sous les boutons */
+/* Fil d'Ariane */
 .aerie-forum-nav {
   display: flex !important;
+  flex: 1 1 auto;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
-  flex: 0 0 100%;
-  order: 10;
+  justify-content: center;
   gap: 6px;
-  width: 100%;
+  order: 0;
+  width: auto;
+  min-width: 0;
   margin: 0 !important;
-  padding: 4px 0 !important;
+  padding: 0 !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
-  text-align: left;
+  text-align: center;
 }
 
 /* Typographie et séparateurs */
@@ -923,9 +925,8 @@ body {
   line-height: 1.4 !important;
 }
 
-/* Liens du fil d'Ariane */
-.aerie-forum-nav a,
-.aerie-forum-nav a * {
+/* Liens */
+.aerie-forum-nav a {
   color: var(--accentClr) !important;
   text-decoration: none;
 }
@@ -937,6 +938,7 @@ body {
 /* Modération */
 .aerie-forum-actions .buttons {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
 }
 
@@ -1049,9 +1051,10 @@ body {
 
 .aerie-viewtopic-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 12px;
   width: 100%;
   margin: 0 0 6px;
   padding: 6px 8px;
@@ -1060,16 +1063,23 @@ body {
   border: 0;
 }
 
-/* Boutons du sujet */
+/* Disposition des boutons */
 .aerie-viewtopic-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
+  display: contents;
 }
 
+.aerie-viewtopic-button:first-child {
+  order: -1;
+}
+
+.aerie-viewtopic-button:last-child {
+  order: 1;
+}
+
+/* Boutons du sujet */
 .aerie-viewtopic-button {
   display: inline-flex !important;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: max-content !important;
@@ -1094,23 +1104,24 @@ body {
   color: var(--textColorAccent) !important;
 }
 
-/* Fil d'Ariane sous les boutons */
+/* Fil d'Ariane */
 .aerie-viewtopic-nav {
   display: flex !important;
+  flex: 1 1 auto;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
-  flex: 0 0 100%;
-  order: 10;
+  justify-content: center;
   gap: 6px;
-  width: 100%;
+  order: 0;
+  width: auto;
+  min-width: 0;
   margin: 0 !important;
-  padding: 4px 0 !important;
+  padding: 0 !important;
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  text-align: left;
+  text-align: center;
 }
 
 /* Typographie et séparateurs */
@@ -1126,9 +1137,8 @@ body {
   line-height: 1.4 !important;
 }
 
-/* Liens du fil d'Ariane */
-.aerie-viewtopic-nav a,
-.aerie-viewtopic-nav a * {
+/* Liens */
+.aerie-viewtopic-nav a {
   color: var(--accentClr) !important;
   text-decoration: none;
 }
