@@ -1712,7 +1712,7 @@ body {
 .aerie-qeel_main {
   width: 960px;
   height: 415px;
-  padding: 3px;
+  padding: 8px;
   border-radius:12px;
   background: var(--body);
 }
