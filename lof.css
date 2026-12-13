@@ -1739,11 +1739,12 @@ body {
   display: grid;
   grid-template-columns: 220px 460px 220px;
   gap: 10px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .aerie-qeel_left,
-.aerie-qeel_center {
+.aerie-qeel_center,
+.aerie-qeel_right {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1791,7 +1792,7 @@ body {
 /* Statistiques */
 .aerie-qeel_stats {
   width: 100%;
-  margin-top: 16px;
+  margin-top: auto;
   display: flex;
   justify-content: center;
   gap: 25px;
@@ -1898,7 +1899,7 @@ body {
 .aerie-qeel_recent {
   width: 460px;
   height: 94px;
-  margin-top: 7px;
+  margin-top: auto;
   padding: 0;
   display: flex;
   flex-direction: column;
