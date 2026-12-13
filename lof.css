@@ -1024,30 +1024,33 @@ body {
 /* --- 15.1 NAVIGATION ET BOUTONS ---------------- */
 
 .aerie-viewtopic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   width: 100%;
   margin: 0 0 6px;
   padding: 6px 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
   box-sizing: border-box;
   background: transparent;
   border: 0;
 }
 
+/* Boutons du sujet */
 .aerie-viewtopic-buttons {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
 }
 
 .aerie-viewtopic-button {
-  width: max-content !important;
-  min-width: 0 !important;
-  padding: 5px 15px !important;
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
+  width: max-content !important;
+  min-width: 0 !important;
+  padding: 5px 15px !important;
   box-sizing: border-box;
   background: var(--neutralDark) !important;
   border: 1px solid var(--accentClr) !important;
@@ -1067,32 +1070,44 @@ body {
   color: var(--textColorAccent) !important;
 }
 
+/* Fil d'Ariane */
 .aerie-viewtopic-nav {
-  margin-left: auto !important;
-  padding: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 100%;
+  order: 10;
+  gap: 6px;
+  width: 100%;
+  margin: 0 !important;
+  padding: 4px 0 !important;
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  color: var(--accentClr) !important;
-  font-weight: 600 !important;
-  font-variant-caps: all-small-caps;
+  text-align: left;
 }
 
 .aerie-viewtopic-nav,
 .aerie-viewtopic-nav * {
-  font-size: 18px !important;
-  line-height: 22px !important;
+  color: var(--accentClr) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  font-variant: normal !important;
+  text-transform: none !important;
+  line-height: 1.4 !important;
 }
 
 .aerie-viewtopic-nav a {
-  color: var(--accentClr) !important;
+  text-decoration: none;
 }
 
 .aerie-viewtopic-nav a:hover {
-  color: var(--textColorAccent) !important;
+  text-decoration: underline;
 }
 
+/* Pagination */
 .aerie-viewtopic-actions > .pagination:empty {
   display: none;
 }
