@@ -144,7 +144,6 @@
 /* Survol */
 .aerie-posts.page-tab button[onglet]:hover {
   border-color: var(--accentClrDark);
-  color: var(--accentClr);
 }
 
 /* Onglet actif */
