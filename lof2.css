@@ -256,6 +256,11 @@
   }
 }
 
+/* Couleur native du pseudo */
+.aerie-profile-name .usr_grp_clr strong {
+  color: inherit !important;
+}
+
 /* ===== 22. FORMULAIRE DES MESSAGES ================================ */
 
 /* --- 22.1 TITRE ET DESCRIPTION ----------------- */
