@@ -1243,9 +1243,20 @@ body {
   font-weight: 700 !important;
 }
 
-.aerie-post-date {
-  color: var(--textColor);
+.aerie-post-date,
+.aerie-post-date a {
+  color: var(--accentClr);
   font-size: var(--normal-size);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.aerie-post-date a:hover {
+  text-decoration: underline;
+}
+
+.aerie-post {
+  scroll-margin-top: 60px;
 }
 
 .aerie-post.has-group-color .aerie-post-author,
