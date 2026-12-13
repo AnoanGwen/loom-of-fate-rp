@@ -1017,8 +1017,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 /* Couleur native du nom du groupe */
-.aerie-profile-page:has(.aerie-profile-name .usr_grp_clr)
-.aerie-profile-group {
+.aerie-profile-page.has-group-color .aerie-profile-group {
   color: var(--nativeGroupColor, var(--groupColor)) !important;
 }
 
