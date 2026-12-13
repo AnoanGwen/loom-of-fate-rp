@@ -923,16 +923,21 @@ body {
   text-transform: none !important;
   letter-spacing: normal !important;
   line-height: 1.4 !important;
+  text-decoration: none !important;
 }
 
 /* Liens */
-.aerie-forum-nav a {
+.aerie-forum-nav a,
+.aerie-forum-nav a * {
   color: var(--accentClr) !important;
-  text-decoration: none;
+  text-decoration: none !important;
 }
 
-.aerie-forum-nav a:hover {
-  text-decoration: underline;
+/* Survol */
+.aerie-forum-nav a:hover,
+.aerie-forum-nav a:hover * {
+  color: var(--accentClrDark) !important;
+  text-decoration: none !important;
 }
 
 /* Modération */
@@ -1135,16 +1140,21 @@ body {
   text-transform: none !important;
   letter-spacing: normal !important;
   line-height: 1.4 !important;
+  text-decoration: none !important;
 }
 
 /* Liens */
-.aerie-viewtopic-nav a {
+.aerie-viewtopic-nav a,
+.aerie-viewtopic-nav a * {
   color: var(--accentClr) !important;
-  text-decoration: none;
+  text-decoration: none !important;
 }
 
-.aerie-viewtopic-nav a:hover {
-  text-decoration: underline;
+/* Survol */
+.aerie-viewtopic-nav a:hover,
+.aerie-viewtopic-nav a:hover * {
+  color: var(--accentClrDark) !important;
+  text-decoration: none !important;
 }
 
 /* Pagination */
