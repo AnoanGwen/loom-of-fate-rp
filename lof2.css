@@ -120,7 +120,7 @@
   padding: 5px 10px;
   box-sizing: border-box;
   background: transparent;
-  border: 3px solid var(--accentClrAlt);
+  border: 3px solid var(--body);
   border-radius: 6px;
   color: var(--textColor);
   font-family: var(--font);
