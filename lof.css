@@ -352,6 +352,8 @@ body {
 }
 
 .aerie-cate-line {
+  position: relative;
+  top: -3px;
   width: 150px;
   height: 2px;
   flex: 0 0 150px;
@@ -360,7 +362,7 @@ body {
 
 .aerie-cate-star {
   position: relative;
-  top: 2px;
+  top: -3px;
   flex: 0 0 auto;
   font-size: 30px !important;
   line-height: 30px !important;
@@ -368,16 +370,16 @@ body {
 
 .aerie-cate-name {
   position: relative;
-  top: 3px;
+  top: 0;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   color: var(--textColor) !important;
-  font-family: "Limelight",serif !important;
+  font-family: "Limelight", serif !important;
   font-size: 30px !important;
   font-weight: 400 !important;
-  line-height: 36px !important;
+  line-height: 30px !important;
   text-transform: none !important;
   font-variant-caps: normal !important;
 }
