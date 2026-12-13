@@ -1011,10 +1011,9 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   --groupColor: var(--moderateurs);
 }
 
-/* Couleur du pseudo */
-.aerie-profile-page.has-group-color .aerie-profile-name,
-.aerie-profile-page.has-group-color .aerie-profile-name * {
-  color: var(--groupColor) !important;
+/* Couleur native du pseudo */
+.aerie-profile-page .aerie-profile-name .usr_grp_clr strong {
+  color: inherit !important;
 }
 
 /* --- 24.9 ÉLÉMENTS COMPLÉMENTAIRES ------------- */
