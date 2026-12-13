@@ -17,7 +17,7 @@
 /* Titre du sujet */
 .aerie-posts.page-tab > .aerie-viewtopic-title {
   grid-column: 1 / -1;
-  background: var(--body);
+  background: var(--neutral);
 }
 
 /* Messages transformés en onglets */
@@ -120,7 +120,7 @@
   padding: 5px 10px;
   box-sizing: border-box;
   background: transparent;
-  border: 3px solid var(--body);
+  border: 3px solid var(--accentClrAlt);
   border-radius: 6px;
   color: var(--textColor);
   font-family: var(--font);
