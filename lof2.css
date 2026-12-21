@@ -104,7 +104,13 @@
   width: 100%;
 }
 
-/* Sauts de ligne automatiques */
+/* Neutralisation des espaces automatiques de Forumactif */
+.aerie-pagetab-nav,
+.aerie-pagetab-buttons {
+  font-size: 0;
+  line-height: 0;
+}
+
 .aerie-pagetab-nav > br,
 .aerie-pagetab-buttons > br {
   display: none !important;
