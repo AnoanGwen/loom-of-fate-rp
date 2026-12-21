@@ -1463,3 +1463,91 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
     grid-row: 3;
   }
 }
+
+/* --- 25.7 AJUSTEMENT DES PROPORTIONS ----------- */
+
+.lof-fiche.lof-scenario {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+/* Bandeau principal */
+.lof-fiche-titre {
+  min-height: 60px;
+  padding: 10px 30px;
+  margin-bottom: 15px;
+}
+
+/* Grille principale */
+.lof-scenario-grille {
+  grid-template-columns: minmax(0, 1fr) 220px minmax(0, 1.4fr);
+  grid-template-rows: 420px;
+  gap: 15px;
+  padding: 15px;
+}
+
+/* Colonnes */
+.lof-scenario-stats,
+.lof-scenario-portrait,
+.lof-scenario-infos {
+  display: grid;
+  gap: 8px;
+  min-height: 0;
+  height: 420px;
+}
+
+/* Informations du personnage */
+.lof-scenario-stats {
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+}
+
+.lof-scenario-stat {
+  padding: 8px 10px;
+  min-height: 0;
+}
+
+.lof-scenario-label {
+  font-size: 18px;
+}
+
+.lof-scenario-valeur {
+  font-size: 14px;
+}
+
+/* Avatar et faceclaim */
+.lof-scenario-portrait {
+  grid-template-rows: 340px minmax(0, 1fr);
+}
+
+.lof-scenario-fc {
+  min-height: 0;
+  height: 100%;
+}
+
+/* Avertissements et description */
+.lof-scenario-infos {
+  grid-template-rows: 100px minmax(0, 1fr);
+}
+
+.lof-scenario-cw,
+.lof-scenario-details {
+  min-height: 0;
+  padding: 10px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: var(--borderClr) transparent;
+}
+
+/* Titres en filigrane */
+.lof-scenario-cw::before,
+.lof-scenario-details::before {
+  margin-bottom: 8px;
+  color: var(--textColor);
+  font-size: 20px;
+  font-variant-caps: normal;
+  font-weight: 400;
+  opacity: .4;
+}
