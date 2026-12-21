@@ -1475,61 +1475,68 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 /* Bandeau principal */
 .lof-fiche-titre {
   min-height: 60px;
-  padding: 10px 30px;
-  margin-bottom: 15px;
+  padding: 10px 25px;
+  margin-bottom: 10px;
 }
 
 /* Grille principale */
 .lof-scenario-grille {
   grid-template-columns: minmax(0, 1fr) 220px minmax(0, 1.4fr);
   grid-template-rows: 420px;
-  gap: 15px;
+  gap: 12px;
   padding: 15px;
 }
 
-/* Colonnes */
+/* Disposition des colonnes */
 .lof-scenario-stats,
 .lof-scenario-portrait,
 .lof-scenario-infos {
-  display: grid;
-  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
   min-height: 0;
   height: 420px;
+  font-size: 0;
+  line-height: 0;
 }
 
 /* Informations du personnage */
-.lof-scenario-stats {
-  grid-template-rows: repeat(6, minmax(0, 1fr));
+.lof-scenario-stat {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 8px;
 }
 
-.lof-scenario-stat {
-  padding: 8px 10px;
-  min-height: 0;
+.lof-scenario-stat + .lof-scenario-stat {
+  margin-top: 8px;
 }
 
 .lof-scenario-label {
   font-size: 18px;
+  line-height: 1.2;
 }
 
 .lof-scenario-valeur {
   font-size: 14px;
+  line-height: 1.2;
 }
 
-/* Avatar et faceclaim */
-.lof-scenario-portrait {
-  grid-template-rows: 340px minmax(0, 1fr);
+/* Avatar */
+.lof-scenario-avatar {
+  flex: 0 0 340px;
+  width: 220px;
+  height: 340px;
 }
 
+/* Faceclaim */
 .lof-scenario-fc {
+  flex: 1 1 0;
   min-height: 0;
-  height: 100%;
+  margin-top: 8px;
 }
 
 /* Avertissements et description */
-.lof-scenario-infos {
-  grid-template-rows: 100px minmax(0, 1fr);
-}
-
 .lof-scenario-cw,
 .lof-scenario-details {
   min-height: 0;
@@ -1541,10 +1548,21 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   scrollbar-color: var(--borderClr) transparent;
 }
 
+/* Hauteur des avertissements */
+.lof-scenario-cw {
+  flex: 0 0 100px;
+}
+
+/* Hauteur de la description */
+.lof-scenario-details {
+  flex: 1 1 0;
+  margin-top: 8px;
+}
+
 /* Titres en filigrane */
 .lof-scenario-cw::before,
 .lof-scenario-details::before {
-  margin-bottom: 8px;
+  margin-bottom: 5px;
   color: var(--textColor);
   font-size: 20px;
   font-variant-caps: normal;
