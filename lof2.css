@@ -1467,8 +1467,9 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 /* --- 25.7 AJUSTEMENT DES PROPORTIONS ----------- */
 
 .lof-fiche.lof-scenario {
-  width: 100%;
+  width: calc(100% + 40px);
   max-width: none;
+  margin: 0 -20px;
   padding: 0;
 }
 
@@ -1481,10 +1482,10 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
 /* Grille principale */
 .lof-scenario-grille {
-  grid-template-columns: minmax(0, 1fr) 220px minmax(0, 1.4fr);
+  grid-template-columns: minmax(0, 1fr) 200px minmax(0, 1.4fr);
   grid-template-rows: 420px;
   gap: 12px;
-  padding: 15px;
+  padding: 12px;
 }
 
 /* Disposition des colonnes */
@@ -1505,28 +1506,57 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 .lof-scenario-stat {
   flex: 1 1 0;
   min-height: 0;
-  padding: 8px;
+  padding: 6px 10px;
+  justify-content: flex-start;
 }
 
 .lof-scenario-stat + .lof-scenario-stat {
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
+/* Guillemets décoratifs */
+.lof-scenario-stat::before {
+  top: auto;
+  right: 5px;
+  bottom: -12px;
+  transform: none;
+  font-size: 65px;
+  opacity: .1;
+}
+
+/* Libellés */
 .lof-scenario-label {
   font-size: 18px;
-  line-height: 1.2;
+  line-height: 1.1;
 }
 
+/* Valeurs */
 .lof-scenario-valeur {
+  min-height: 0;
+  margin-top: 3px;
   font-size: 14px;
-  line-height: 1.2;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
 }
 
-/* Avatar */
+.lof-scenario-stat:hover .lof-scenario-valeur {
+  scrollbar-color: var(--borderClr) transparent;
+}
+
+/* Cadre de l'avatar */
 .lof-scenario-avatar {
-  flex: 0 0 340px;
-  width: 220px;
-  height: 340px;
+  flex: 0 0 308px;
+  width: 200px;
+  height: 308px;
+}
+
+/* Image de l'avatar */
+.lof-scenario-avatar img {
+  width: 180px;
+  height: 288px;
 }
 
 /* Faceclaim */
@@ -1534,6 +1564,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   flex: 1 1 0;
   min-height: 0;
   margin-top: 8px;
+  padding: 10px;
+  overflow-wrap: anywhere;
 }
 
 /* Avertissements et description */
@@ -1545,7 +1577,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   overflow-y: auto;
   overflow-wrap: anywhere;
   scrollbar-width: thin;
-  scrollbar-color: var(--borderClr) transparent;
+  scrollbar-color: transparent transparent;
 }
 
 /* Hauteur des avertissements */
@@ -1562,10 +1594,65 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 /* Titres en filigrane */
 .lof-scenario-cw::before,
 .lof-scenario-details::before {
-  margin-bottom: 5px;
+  margin-bottom: 8px;
   color: var(--textColor);
-  font-size: 20px;
+  font-size: 16px;
   font-variant-caps: normal;
   font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
   opacity: .4;
+  transition: opacity .2s ease;
+}
+
+/* Survol des encarts */
+.lof-scenario-cw:hover,
+.lof-scenario-details:hover {
+  scrollbar-color: var(--borderClr) transparent;
+}
+
+.lof-scenario-cw:hover::before,
+.lof-scenario-details:hover::before {
+  opacity: .8;
+}
+
+/* Petits écrans */
+@media (max-width: 650px) {
+  .lof-fiche.lof-scenario {
+    width: 100%;
+    margin: 0;
+  }
+
+  .lof-scenario-grille {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    grid-template-rows: 420px 300px;
+  }
+
+  .lof-scenario-infos {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 300px;
+  }
+}
+
+@media (max-width: 450px) {
+  .lof-scenario-grille {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 420px 420px 300px;
+  }
+
+  .lof-scenario-portrait {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lof-scenario-stats {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .lof-scenario-infos {
+    grid-column: 1;
+    grid-row: 3;
+  }
 }
