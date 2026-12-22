@@ -1340,9 +1340,9 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 /* --- 25.2 SCENARIOS ---------------------------------------------------- */
 
 .lof-fiche.lof-scenario {
-  width: calc(100% + 40px);
-  max-width: none;
-  margin: 0 -20px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
 }
 
 .lof-scenario .lof-scenario-grille {
