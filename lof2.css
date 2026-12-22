@@ -1447,6 +1447,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 .lof-scenario .lof-scenario-scroll {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -1463,16 +1464,24 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   margin-top: 14px;
 }
 
+/* Titres en filigrane : taille adaptée à la largeur de chaque encart. */
 .lof-scenario .lof-scenario-scroll::before {
   display: block;
   flex: none;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
   color: var(--textColor);
-  font-size: clamp(14px, 2.45cqi, 16px);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(14px, 9.2cqi, 25px);
   font-weight: 400;
-  line-height: 1.2;
+  font-variant: normal;
+  letter-spacing: 0;
+  line-height: 1.15;
   text-align: right;
-  opacity: .8;
+  text-transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: .45;
 }
 
 .lof-scenario .lof-scenario-cw::before {
@@ -1502,11 +1511,23 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 .lof-bienvenue .lof-titre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   color: var(--textColor);
-  font-size: 36px;
-  font-weight: 400;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 3px;
+  font: 400 clamp(22px, 5cqi, 36px)/1.15 Limelight, serif;
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.lof-bienvenue .lof-bienvenue-etoile {
+  display: block;
+  flex: none;
+  font: 400 clamp(18px, 3.8cqi, 28px)/1 Georgia, serif;
+  letter-spacing: 0;
+  align-self: center;
 }
 
 .lof-bienvenue .lof-images {
@@ -1767,8 +1788,10 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 .lof-histoire .lof-histoire-date .lof-titre {
-  font-size: 34px;
-  font-variant-caps: all-small-caps;
+  font: 400 34px/1.2 Limelight, serif;
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .lof-fiche .lof-date {
@@ -1946,9 +1969,9 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   margin: 0;
   color: var(--accentClrAlt);
   font: 400 36px/1.15 var(--font), sans-serif;
-  font-variant-caps: all-small-caps;
+  font-variant-caps: normal !important;
   letter-spacing: 2px;
-  text-transform: none;
+  text-transform: none !important;
 }
 
 .lof-rp .lof-date {
@@ -2125,11 +2148,51 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   min-width: 0;
 }
 
+/* La colonne de droite donne la hauteur du thème familial.
+   L'image et le titre restent fixes, seul le texte défile. */
+.lof-famille .lof-famille-theme {
+  display: flex;
+  flex-direction: column;
+  contain: size;
+  min-height: 320px;
+  overflow: hidden;
+}
+
 .lof-famille .lof-famille-theme .lof-rond {
+  flex: none;
   width: 124px;
   height: 124px;
   border-width: 12px;
   margin: 0 auto 12px;
+}
+
+.lof-famille .lof-famille-theme .lof-sous-titre {
+  flex: none;
+}
+
+.lof-famille .lof-famille-theme .lof-texte {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  scrollbar-color: transparent transparent;
+}
+
+.lof-famille .lof-famille-theme:hover .lof-texte,
+.lof-famille .lof-famille-theme:focus-within .lof-texte {
+  scrollbar-color: var(--neutralDarker, var(--textColor)) transparent;
+}
+
+.lof-famille .lof-famille-theme .lof-texte:focus-visible {
+  outline: 1px solid var(--accentClrDark);
+  outline-offset: -1px;
+}
+
+@media (hover: none) {
+  .lof-famille .lof-famille-theme .lof-texte {
+    scrollbar-color: var(--neutralDarker, var(--textColor)) transparent;
+  }
 }
 
 .lof-famille .lof-famille-infos {
@@ -2138,7 +2201,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   margin-left: 14px;
 }
 
-.lof-famille .lof-famille-infos .lof-panel:last-child {
+.lof-famille .lof-famille-infos .lof-panel ~ .lof-panel {
   flex: 1 1 auto;
 }
 
@@ -2268,8 +2331,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   font-style: italic;
 }
 
-/* --- 25.16 LARGEURS REDUITES : ADAPTATION AU MESSAGE ------------------- */
-
 @container (max-width: 600px) {
   .lof-histoire .lof-histoire-entete {
     margin-top: 64px;
@@ -2277,10 +2338,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
   .lof-histoire :is(.lof-citation, .lof-histoire-date) {
     max-width: 48%;
-  }
-
-  .lof-scenario .lof-scenario-details::before {
-    white-space: normal;
   }
 
   .lof-scenario .lof-scenario-grille {
@@ -2368,6 +2425,16 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
   .lof-rp :is(.lof-rp-3-entete, .lof-rp-4-entete) .lof-rp-image {
     margin: 12px auto 0;
+  }
+
+  .lof-famille .lof-famille-theme {
+    contain: none;
+    min-height: 0;
+  }
+
+  .lof-famille .lof-famille-theme .lof-texte {
+    flex: none;
+    max-height: 320px;
   }
 
   .lof-famille .lof-famille-infos {
