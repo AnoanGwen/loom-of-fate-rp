@@ -287,17 +287,17 @@ body {
 }
 
 #page-header {
-  width: 960px !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
+  width: calc(var(--forumSize) - 40px) !important;
 }
 
 /* --- 12.2 BANNIÈRE ----------------------------- */
 
 #header {
   display: block !important;
-  width: 960px !important;
-  height: 513.4px !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 960 / 513.4;
+  box-sizing: border-box;
   margin: 0 !important;
   padding: 0 !important;
   background: var(--header) center/cover no-repeat !important;
@@ -1515,7 +1515,7 @@ body {
   margin: 0 0 8px !important;
   padding: 5px 6px !important;
   box-sizing: border-box;
-  background: var(--neutralDarker) !important;
+  background: var(--body) !important;
   border: 0 !important;
   border-bottom: 2px solid var(--accentClr) !important;
   border-radius: 3px 3px 0 0;
