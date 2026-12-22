@@ -2171,6 +2171,35 @@ body {
   background: var(--lachesis) !important;
 }
 
+/* --- 17.6 AJUSTEMENT DE LA LARGEUR DU QEEL ----- */
+
+.aerie-qeel {
+  width: calc(var(--forumSize) - 40px);
+  max-width: 100%;
+}
+
+.aerie-qeel_main {
+  width: 100%;
+}
+
+.aerie-qeel_columns {
+  width: calc(100% - 24px);
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 22fr) minmax(0, 46fr) minmax(0, 22fr);
+}
+
+.aerie-qeel_left,
+.aerie-qeel_center,
+.aerie-qeel_right,
+.aerie-qeel_welcome,
+.aerie-qeel_recent,
+.aerie-qeel_discord,
+.aerie-qeel_online,
+.aerie-qeel_groups,
+.aerie-qeel_group {
+  width: 100%;
+}
+
 /* ===== 18. CONNEXION RAPIDE ======================================= */
 
 /* --- 18.1 FORMULAIRE --------------------------- */
