@@ -1163,9 +1163,9 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   color: var(--accentClrAlt) !important;
 }
 
-/* ===== 25. FICHES AERIE =========================================== */
+/* ===== 25. FICHES AERIE ================================================ */
 
-/* --- 25.1 BASE COMMUNE AUX FICHES -------------- */
+/* --- 25.1 BASE COMMUNE ------------------------------------------------- */
 
 .lof-fiche,
 .lof-fiche * {
@@ -1173,486 +1173,1227 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 .lof-fiche {
+  container-type: inline-size;
   width: 100%;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 10px;
-  background: var(--body);
+  padding: 0;
   color: var(--textColor);
-  font-family: var(--font);
+  font-family: var(--font), sans-serif;
+  font-size: 0;
+  line-height: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.lof-fiche img {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Uniquement les retours automatiques des conteneurs de mise en page. */
+.lof-fiche > br,
+.lof-fiche :is(.lof-stack, .lof-panel, .lof-row, .lof-head, .lof-images, .lof-button-row, .lof-scenario-stat, .lof-scenario-scroll, .lof-section, .lof-chapitre, .lof-famille-section, .lof-famille-membre, .lof-famille-tabs, .lof-famille-nav, .lof-famille-pane) > br {
+  display: none !important;
+}
+
+/* Les espaces insécables générés par l'éditeur ne créent pas de colonnes. */
+.lof-fiche :is(.lof-stack, .lof-row, .lof-head, .lof-images, .lof-button-row, .lof-panel, .lof-famille-tabs, .lof-famille-nav, .lof-famille-pane, .lof-scenario-stat, .lof-scenario-scroll) {
+  font-size: 0;
+  line-height: 0;
+}
+
+/* Les véritables zones de texte conservent leurs sauts de ligne. */
+.lof-fiche :is(.lof-texte, .lof-note, .lof-intro, .lof-legende, .lof-rp-cw, .lof-scenario-valeur, .lof-scenario-fc, .lof-scenario-texte, .lof-famille-statut) {
+  color: var(--textColor);
+  font-family: var(--font), sans-serif;
   font-size: 16px;
-  line-height: 1.4;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-/* Bandeau principal */
-.lof-fiche-titre {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  min-height: 60px;
-  margin-bottom: 10px;
-  padding: 10px 20px;
+.lof-fiche :is(.lof-texte, .lof-note, .lof-intro, .lof-scenario-texte) {
+  text-align: justify;
+}
+
+.lof-fiche .lof-panel {
+  min-width: 0;
+  padding: 16px;
   background: var(--neutral);
+  border: 1px solid var(--borderClr);
   border-radius: 6px;
-  color: var(--accentClr);
-  font-family: Limelight, serif;
-  font-size: 26px;
-  font-weight: 400;
-  line-height: 1.2;
 }
 
-/* Décoration du titre */
-.lof-fiche-titre::after {
-  content: "✵";
-  flex: none;
-  color: var(--accentClr);
+.lof-fiche .lof-note {
+  margin: 0;
+  padding: 12px;
+  background: var(--neutralDark);
+  border-radius: 6px;
+}
+
+.lof-fiche .lof-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+}
+
+.lof-fiche .lof-row > div {
+  min-width: 0;
+}
+
+.lof-fiche .lof-stack > .lof-panel ~ .lof-panel,
+.lof-fiche > .lof-panel ~ .lof-panel {
+  margin-top: 12px;
+}
+
+/* Titres communs */
+.lof-fiche :is(.lof-titre, .lof-sous-titre, .lof-rubrique) {
+  margin: 0;
+  color: var(--accentClrDark);
+  font-family: var(--font), sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: none;
+}
+
+.lof-fiche .lof-titre {
+  font-size: 30px;
+}
+
+.lof-fiche .lof-sous-titre {
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+
+.lof-fiche .lof-rubrique {
+  margin-bottom: 8px;
   font-size: 20px;
 }
 
-/* Trait décoratif */
-.lof-fiche-titre::before {
+.lof-fiche .lof-trait {
+  height: 2px;
+  margin: 8px 0 12px;
+  background: var(--accentClr);
+}
+
+.lof-fiche .lof-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding: 10px 18px;
+  background: var(--neutral);
+  border: 1px solid var(--borderClr);
+  border-radius: 6px;
+  min-height: 60px;
+}
+
+.lof-fiche .lof-fiche-titre {
+  color: var(--accentClr);
+  font: 400 26px/1.2 Limelight, serif;
+}
+
+.lof-fiche .lof-etoile {
+  margin: 0 14px;
+  color: var(--accentClr);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.lof-fiche .lof-head::after {
   content: "";
-  order: 1;
   flex: 0 1 150px;
   height: 2px;
   background: var(--accentClr);
 }
 
-/* Retours à la ligne automatiques */
-.lof-fiche > br,
-.lof-scenario-grille > br,
-.lof-scenario-stats > br,
-.lof-scenario-portrait > br,
-.lof-scenario-infos > br,
-.lof-scenario-stat > br {
-  display: none !important;
+.lof-fiche .lof-rond {
+  flex: none;
+  width: 100px;
+  height: 100px;
+  padding: 3px;
+  background: var(--body);
+  border: 8px solid var(--body);
+  border-radius: 50%;
 }
 
-/* --- 25.2 FICHE SCÉNARIO ----------------------- */
-
-/* Disposition générale */
-.lof-scenario-grille {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px minmax(0, 1.3fr);
-  align-items: stretch;
-  gap: 10px;
-  padding: 10px;
-  background: var(--neutral);
-  border-radius: 6px;
-}
-
-/* Position des colonnes */
-.lof-scenario-stats {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.lof-scenario-portrait {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.lof-scenario-infos {
-  grid-column: 3;
-  grid-row: 1;
-}
-
-/* Neutralisation des espaces parasites */
-.lof-scenario-grille,
-.lof-scenario-stats,
-.lof-scenario-portrait,
-.lof-scenario-infos {
-  font-size: 0;
-  line-height: 0;
-}
-
-/* --- 25.3 INFORMATIONS DU PERSONNAGE ----------- */
-
-.lof-scenario-stats {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
-  min-width: 0;
-}
-
-/* Cadres des informations */
-.lof-scenario-stat {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  flex: 1;
-  min-height: 50px;
-  padding: 6px 8px;
-  background: var(--neutralDark);
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-/* Guillemets décoratifs */
-.lof-scenario-stat::before {
-  content: "”";
-  position: absolute;
-  top: 50%;
-  right: 6px;
-  transform: translateY(-50%);
-  color: var(--textColor);
-  font: 65px/1 Garamond, serif;
-  opacity: .2;
-  pointer-events: none;
-}
-
-/* Libellés */
-.lof-scenario-label {
-  position: relative;
-  z-index: 1;
-  color: var(--accentClr);
-  font-size: 18px;
-  font-weight: 400;
-  font-variant-caps: all-small-caps;
-  line-height: 1.1;
-}
-
-/* Valeurs */
-.lof-scenario-valeur {
-  position: relative;
-  z-index: 1;
-  margin-top: 3px;
-  color: var(--textColor);
-  font-size: 14px;
-  line-height: 1.2;
-}
-
-/* --- 25.4 AVATAR ET FACECLAIM ------------------ */
-
-.lof-scenario-portrait {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-}
-
-/* Cadre de l'avatar */
-.lof-scenario-avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.lof-fiche .lof-portrait {
+  flex: none;
   width: 220px;
   height: 340px;
-  padding: 8px;
+  padding: 10px;
   background: var(--body);
-  border: 2px solid var(--neutralDark);
   border-radius: 6px;
 }
 
-/* Image de l'avatar */
-.lof-scenario-avatar img {
-  display: block;
-  width: 200px;
-  height: 320px;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 6px;
-}
-
-/* Faceclaim */
-.lof-scenario-fc {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 1;
+.lof-fiche .lof-portrait img {
   width: 100%;
-  min-height: 40px;
-  padding: 6px;
-  background: var(--neutralDark);
-  border-radius: 6px;
-  color: var(--textColor);
-  font-size: 16px;
-  font-variant-caps: all-small-caps;
-  line-height: 1.2;
-  text-align: center;
+  height: 100%;
+  border-radius: 5px;
 }
 
-/* --- 25.5 AVERTISSEMENTS ET DESCRIPTION -------- */
-
-.lof-scenario-infos {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-/* Cadres de texte */
-.lof-scenario-cw,
-.lof-scenario-details {
-  min-width: 0;
-  padding: 8px 10px;
-  background: var(--neutralDark);
-  border-radius: 6px;
-  color: var(--textColor);
-  font-size: 16px;
-  line-height: 1.4;
-}
-
-/* Titres décoratifs */
-.lof-scenario-cw::before,
-.lof-scenario-details::before {
-  display: block;
-  margin-bottom: 5px;
-  color: var(--accentClr);
-  font-size: 18px;
-  font-variant-caps: all-small-caps;
-  line-height: 1.2;
-  text-align: right;
-}
-
-.lof-scenario-cw::before {
-  content: "Content Warning";
-}
-
-.lof-scenario-details::before {
-  content: "Éléments du personnage";
-}
-
-/* Avertissements */
-.lof-scenario-cw {
-  min-height: 60px;
-}
-
-/* Description du personnage */
-.lof-scenario-details {
-  flex: 1;
-  min-height: 0;
-  text-align: justify;
-}
-
-/* --- 25.6 PETITS ÉCRANS ------------------------ */
-
-@media (max-width: 650px) {
-  .lof-scenario-grille {
-    grid-template-columns: minmax(0, 1fr) 220px;
-  }
-
-  .lof-scenario-infos {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-}
-
-@media (max-width: 450px) {
-  .lof-scenario-grille {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .lof-scenario-portrait {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .lof-scenario-stats {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .lof-scenario-infos {
-    grid-column: 1;
-    grid-row: 3;
-  }
-}
-
-/* --- 25.7 AJUSTEMENT DES PROPORTIONS ----------- */
+/* --- 25.2 SCENARIOS ---------------------------------------------------- */
 
 .lof-fiche.lof-scenario {
   width: calc(100% + 40px);
   max-width: none;
   margin: 0 -20px;
-  padding: 0;
 }
 
-/* Bandeau principal */
-.lof-fiche-titre {
-  min-height: 60px;
-  padding: 10px 25px;
-  margin-bottom: 10px;
-}
-
-/* Grille principale */
-.lof-scenario-grille {
-  grid-template-columns: minmax(0, 1fr) 200px minmax(0, 1.4fr);
-  grid-template-rows: 420px;
-  gap: 12px;
+.lof-scenario .lof-scenario-grille {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
   padding: 12px;
 }
 
-/* Disposition des colonnes */
-.lof-scenario-stats,
-.lof-scenario-portrait,
-.lof-scenario-infos {
+.lof-scenario :is(.lof-scenario-stats, .lof-scenario-portrait, .lof-scenario-infos) {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  min-width: 0;
+  height: 456px;
   gap: 0;
+}
+
+.lof-scenario .lof-scenario-stats {
+  flex: 1 1 0;
+}
+
+.lof-scenario .lof-scenario-portrait {
+  flex: 0 0 200px;
+  margin-left: 12px;
+}
+
+.lof-scenario .lof-scenario-infos {
+  flex: 1.4 1 0;
+  margin-left: 12px;
+}
+
+.lof-scenario .lof-scenario-stat,
+.lof-scenario .lof-scenario-fc,
+.lof-scenario .lof-scenario-cw,
+.lof-scenario .lof-scenario-details {
+  background: var(--neutralDark);
+  border-radius: 6px;
+}
+
+.lof-scenario .lof-scenario-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
   min-height: 0;
-  height: 420px;
+  padding: 6px 10px;
+  overflow: hidden;
+}
+
+.lof-scenario .lof-scenario-stat ~ .lof-scenario-stat {
+  margin-top: 8px;
+}
+
+.lof-scenario .lof-scenario-stat::before {
+  content: "”";
+  position: absolute;
+  right: 6px;
+  bottom: -12px;
+  color: var(--textColor);
+  font: 65px/1 Georgia, serif;
+  opacity: .1;
+  pointer-events: none;
+}
+
+.lof-scenario .lof-scenario-label {
+  position: relative;
+  flex: none;
+  color: var(--accentClr);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-caps: all-small-caps;
+  line-height: 1.1;
+}
+
+.lof-scenario .lof-scenario-valeur {
+  position: relative;
+  min-height: 0;
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.2;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.lof-scenario .lof-scenario-avatar {
+  flex: 0 0 308px;
+  width: 100%;
+  height: 308px;
+}
+
+.lof-scenario .lof-scenario-fc {
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: 10px;
+  padding: 10px;
+  align-content: center;
+  font-weight: 700;
+  font-variant-caps: all-small-caps;
+  text-align: center;
+  overflow: auto;
+}
+
+.lof-scenario .lof-scenario-scroll {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px;
+}
+
+.lof-scenario .lof-scenario-cw {
+  flex: 0 0 100px;
+}
+
+.lof-scenario .lof-scenario-details {
+  flex: 1 1 0;
+  margin-top: 14px;
+}
+
+.lof-scenario .lof-scenario-scroll::before {
+  display: block;
+  flex: none;
+  margin-bottom: 8px;
+  color: var(--textColor);
+  font-size: clamp(14px, 2.45cqi, 16px);
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: right;
+  opacity: .8;
+}
+
+.lof-scenario .lof-scenario-cw::before {
+  content: "Content Warning";
+}
+
+.lof-scenario .lof-scenario-details::before {
+  content: "Éléments du personnage";
+}
+
+.lof-scenario .lof-scenario-texte {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+/* --- 25.3 MESSAGE DE BIENVENUE ----------------------------------------- */
+
+.lof-bienvenue {
+  text-align: center;
+}
+
+.lof-bienvenue > .lof-panel {
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.lof-bienvenue .lof-titre {
+  color: var(--textColor);
+  font-size: 36px;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 3px;
+}
+
+.lof-bienvenue .lof-images {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 12px 0 16px;
+}
+
+.lof-bienvenue .lof-images img {
+  width: 78px;
+  height: 78px;
+  padding: 3px;
+  border: 2px solid var(--accentClr);
+  border-radius: 50%;
+}
+
+.lof-bienvenue .lof-images img ~ img {
+  margin-left: 26px;
+}
+
+.lof-bienvenue .lof-note {
+  background: var(--body);
+}
+
+.lof-bienvenue .lof-suite {
+  display: flex;
+  align-items: center;
+  margin: 14px 0 10px;
+  color: var(--textColor);
+  font: 400 27px/1.25 var(--font), sans-serif;
+  font-variant-caps: all-small-caps;
+  text-align: left;
+}
+
+.lof-bienvenue .lof-suite::after {
+  content: "";
+  flex: 0 1 100px;
+  height: 2px;
+  margin-left: 14px;
+  background: var(--accentClr);
+}
+
+.lof-bienvenue .lof-button-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.lof-bienvenue .lof-button-row a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 120px;
+  max-width: 170px;
+  min-height: 36px;
+  margin: 4px;
+  padding: 6px 10px;
+  background: var(--accentClr);
+  border-radius: 4px;
+  color: var(--textColorOnAccent, var(--body)) !important;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-caps: all-small-caps;
+  line-height: 1.2;
+  text-decoration: none !important;
+}
+
+.lof-bienvenue .lof-button-row a:hover {
+  background: var(--accentClrDark);
+  color: var(--neutral) !important;
+}
+
+/* --- 25.4 PRELIENS SIMPLES --------------------------------------------- */
+
+.lof-preliens .lof-panel {
+  padding: 12px 16px;
+}
+
+.lof-preliens .lof-sous-titre {
+  display: flex;
+  align-items: center;
+  color: var(--textColor);
+  font-size: 20px;
+}
+
+.lof-preliens .lof-sous-titre::before {
+  content: "";
+  flex: 0 0 12px;
+  height: 12px;
+  margin-right: 10px;
+  background: var(--accentClr);
+  border-radius: 50%;
+}
+
+.lof-preliens .lof-note {
+  margin-top: 10px;
+  background: var(--body);
+}
+
+.lof-preliens .lof-trait {
+  margin: 12px 0 2px;
+}
+
+/* --- 25.5 PRESENTATION : PREMIER MESSAGE ------------------------------- */
+
+.lof-presentation .lof-head::after {
+  display: none;
+}
+
+.lof-presentation .lof-nom {
+  color: var(--textColor);
+  font: 400 28px/1.2 Limelight, serif;
+  font-variant-caps: normal;
+}
+
+.lof-presentation .lof-feat {
+  margin-left: 12px;
+  color: var(--accentClr);
+  font: 400 20px/1.3 var(--font), sans-serif;
+}
+
+.lof-presentation .lof-presentation-infos {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  height: 310px;
+}
+
+.lof-presentation .lof-presentation-infos .lof-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 12px 16px;
+}
+
+.lof-presentation .lof-presentation-infos .lof-texte {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.lof-presentation .lof-presentation-infos .lof-trait {
+  flex: 0 0 2px;
+  margin: 0 0 8px;
+}
+
+.lof-presentation .lof-presentation-infos .lof-sous-titre {
+  flex: none;
+  margin-bottom: 4px;
+  font-variant-caps: all-small-caps;
+}
+
+.lof-presentation .lof-presentation-avatar {
+  flex: 0 0 200px;
+  width: 200px;
+  height: 310px;
+  margin-left: 12px;
+  padding: 10px;
+  background: var(--neutral);
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Images rondes à cheval sur le haut des deux encadrés. */
+.lof-presentation > .lof-panel.lof-presentation-section {
+  position: relative;
+  margin-top: 34px;
+  padding: 16px;
+}
+
+.lof-presentation .lof-presentation-section .lof-rond {
+  position: absolute;
+  top: -25px;
+  left: 16px;
+  width: 90px;
+  height: 90px;
+  border-width: 12px;
+  padding: 0;
+}
+
+.lof-presentation .lof-presentation-section .lof-sous-titre {
+  min-height: 40px;
+  margin: 0 0 6px 100px;
+  padding-top: 2px;
+  border-bottom: 2px solid var(--accentClr);
+  color: var(--textColor);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.lof-presentation .lof-presentation-section.lof-droite .lof-rond {
+  right: 16px;
+  left: auto;
+}
+
+.lof-presentation .lof-presentation-section.lof-droite .lof-sous-titre {
+  margin: 0 100px 6px 0;
+  text-align: right;
+}
+
+.lof-presentation .lof-presentation-section .lof-texte {
+  padding-top: 12px;
+}
+
+/* --- 25.6 PRESENTATION : HISTOIRE -------------------------------------- */
+
+.lof-histoire {
+  padding-top: 72px;
+}
+
+.lof-histoire > .lof-panel {
+  position: relative;
+  margin-top: 0;
+  padding: 16px;
+}
+
+.lof-histoire .lof-histoire-image {
+  position: absolute;
+  top: -72px;
+  left: 50%;
+  width: 150px;
+  height: 150px;
+  padding: 0;
+  border: 15px solid var(--body);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.lof-histoire .lof-histoire-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-height: 74px;
+  margin: 0 0 16px;
+}
+
+.lof-histoire .lof-citation {
+  flex: 1 1 0;
+  max-width: calc(50% - 78px);
+  color: var(--textColor);
+  font: italic 18px/1.35 var(--font), sans-serif;
+}
+
+.lof-histoire .lof-citation::before {
+  content: "❝ ";
+  color: var(--accentClr);
+  font-size: 26px;
+}
+
+.lof-histoire .lof-histoire-date {
+  flex: 1 1 0;
+  max-width: calc(50% - 78px);
+  margin-left: 12px;
+  text-align: right;
+}
+
+.lof-histoire .lof-histoire-date .lof-titre {
+  font-size: 34px;
+  font-variant-caps: all-small-caps;
+}
+
+.lof-fiche .lof-date {
+  color: var(--accentClrDark);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.lof-histoire .lof-date {
+  color: var(--accentClr);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.lof-histoire .lof-chapitre ~ .lof-chapitre {
+  margin-top: 18px;
+}
+
+.lof-histoire .lof-chapitre .lof-sous-titre {
+  margin: 0 0 8px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--accentClr);
+  color: var(--textColor);
+  font-weight: 400;
+  font-size: 25px;
+}
+
+/* --- 25.7 PRELIEN DETAILLE --------------------------------------------- */
+
+.lof-prelien-detail > .lof-panel {
+  padding: 18px;
+}
+
+.lof-prelien-detail .lof-prelien-entete,
+.lof-lien .lof-lien-entete,
+.lof-famille .lof-famille-entete {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.lof-fiche .lof-entete-infos {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-left: 12px;
+}
+
+.lof-prelien-detail .lof-rond {
+  width: 96px;
+  height: 96px;
+  object-position: top;
+}
+
+.lof-prelien-detail .lof-titre,
+.lof-lien .lof-titre {
+  margin-bottom: 5px;
+  color: var(--accentClrDark);
+}
+
+.lof-prelien-detail .lof-titre {
+  font: 400 26px/1.2 Limelight, serif;
+}
+
+.lof-prelien-detail .lof-disponibilite {
+  flex: 0 1 auto;
+  margin-left: 12px;
+  align-self: flex-start;
+  color: var(--textColor);
+  font: 400 clamp(30px, 6cqi, 60px)/1 var(--font), sans-serif;
+  opacity: .35;
+  text-align: right;
+}
+
+.lof-prelien-detail .lof-section ~ .lof-section {
+  margin-top: 14px;
+}
+
+.lof-prelien-detail .lof-rubrique {
+  margin-bottom: 6px;
+}
+
+.lof-prelien-detail .lof-note:has(> .lof-point) {
   font-size: 0;
   line-height: 0;
 }
 
-/* Informations du personnage */
-.lof-scenario-stat {
-  flex: 1 1 0;
-  min-height: 0;
-  padding: 6px 10px;
-  justify-content: flex-start;
+.lof-prelien-detail .lof-note:has(> .lof-point) > br {
+  display: none !important;
 }
 
-.lof-scenario-stat + .lof-scenario-stat {
-  margin-top: 6px;
+.lof-prelien-detail .lof-point {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-/* Guillemets décoratifs */
-.lof-scenario-stat::before {
-  top: auto;
-  right: 5px;
-  bottom: -12px;
-  transform: none;
-  font-size: 65px;
-  opacity: .1;
+.lof-prelien-detail .lof-point ~ .lof-point {
+  margin-top: 10px;
 }
 
-/* Libellés */
-.lof-scenario-label {
-  font-size: 18px;
-  line-height: 1.1;
+.lof-prelien-detail .lof-point::before {
+  content: "✧ ";
+  color: var(--accentClrDark);
+  font-weight: 700;
 }
 
-/* Valeurs */
-.lof-scenario-valeur {
-  min-height: 0;
-  margin-top: 3px;
-  font-size: 14px;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
+/* --- 25.8 LISTE DE LIENS ----------------------------------------------- */
+
+.lof-liste-liens > .lof-panel.lof-entree-lien {
+  position: relative;
+  margin-top: 22px;
+  padding: 16px 138px 16px 16px;
+  min-height: 134px;
 }
 
-.lof-scenario-stat:hover .lof-scenario-valeur {
-  scrollbar-color: var(--borderClr) transparent;
+.lof-liste-liens .lof-entree-lien .lof-rond {
+  position: absolute;
+  top: -14px;
+  right: -2px;
+  width: 136px;
+  height: 136px;
+  padding: 0;
+  border: 14px solid var(--body);
 }
 
-/* Cadre de l'avatar */
-.lof-scenario-avatar {
-  flex: 0 0 308px;
-  width: 200px;
-  height: 308px;
-}
-
-/* Image de l'avatar */
-.lof-scenario-avatar img {
-  width: 180px;
-  height: 288px;
-}
-
-/* Faceclaim */
-.lof-scenario-fc {
-  flex: 1 1 0;
-  min-height: 0;
-  margin-top: 8px;
-  padding: 10px;
-  overflow-wrap: anywhere;
-}
-
-/* Avertissements et description */
-.lof-scenario-cw,
-.lof-scenario-details {
-  min-height: 0;
-  padding: 10px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overflow-wrap: anywhere;
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
-}
-
-/* Hauteur des avertissements */
-.lof-scenario-cw {
-  flex: 0 0 100px;
-}
-
-/* Hauteur de la description */
-.lof-scenario-details {
-  flex: 1 1 0;
-  margin-top: 8px;
-}
-
-/* Titres en filigrane */
-.lof-scenario-cw::before,
-.lof-scenario-details::before {
+.lof-liste-liens .lof-entree-lien .lof-sous-titre {
   margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--accentClr);
+  color: var(--textColor);
+  font-size: 25px;
+  font-weight: 400;
+}
+
+/* --- 25.9 FICHE DE LIEN ------------------------------------------------ */
+
+.lof-lien > .lof-panel {
+  padding: 18px;
+}
+
+.lof-lien .lof-lien-grille {
+  margin: 12px 0;
+}
+
+.lof-lien .lof-lien-description {
+  flex: 1 1 0;
+  height: 340px;
+  overflow: auto;
+  scrollbar-width: thin;
+  background: var(--body);
+}
+
+.lof-lien .lof-portrait {
+  margin-left: 16px;
+}
+
+.lof-lien .lof-lien-recherches {
+  background: var(--body);
+}
+
+/* --- 25.10 MODELES DE RP : BASE COMMUNE -------------------------------- */
+
+.lof-fiche.lof-rp {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.lof-rp > .lof-panel {
+  padding: 20px;
+}
+
+.lof-rp .lof-rp-titre {
+  margin: 0;
+  color: var(--accentClrAlt);
+  font: 400 36px/1.15 var(--font), sans-serif;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 2px;
+  text-transform: none;
+}
+
+.lof-rp .lof-date {
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+.lof-rp .lof-rp-cw {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.lof-rp .lof-rp-texte {
+  margin-top: 12px;
+  padding: 14px;
+  background: var(--neutralDark);
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+.lof-rp .lof-rp-partenaire {
+  margin-top: 12px;
+  color: var(--accentClrDark);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.lof-rp .lof-rp-partenaire a {
+  color: inherit;
+}
+
+.lof-rp .lof-rp-image {
+  width: 130px;
+  height: 130px;
+  padding: 15px;
+  background: var(--body);
+  border-radius: 50%;
+}
+
+/* --- 25.11 MODELE RP 1 ------------------------------------------------- */
+
+.lof-rp-1 > .lof-rp-cw {
+  margin-bottom: 10px;
+  padding: 12px 20px;
+  background: var(--neutral);
+  border: 1px solid var(--borderClr);
+  border-radius: 6px;
+  font: 400 20px/1.4 Georgia, serif;
+}
+
+.lof-rp-1 .lof-rp-titre {
+  color: var(--textColor);
+  font: 400 35px/1.1 Georgia, serif;
+  font-variant-caps: normal;
+  letter-spacing: 0;
+  text-align: right;
+}
+
+.lof-rp-1 .lof-rp-titre span {
+  color: var(--accentClrDark);
+}
+
+.lof-rp-1 .lof-rp-titre::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 4px;
+  margin: 9px 0 0 auto;
+  background: var(--accentClrDark);
+}
+
+.lof-rp-1 .lof-rp-texte {
+  margin-top: 16px;
+  padding: 0;
+  background: transparent;
+}
+
+.lof-rp-1 .lof-rp-partenaire {
+  display: flex;
+  align-items: center;
   color: var(--textColor);
   font-size: 16px;
-  font-variant-caps: normal;
   font-weight: 400;
-  line-height: 1.2;
+  text-align: left;
+}
+
+.lof-rp-1 .lof-rp-partenaire::before {
+  content: "";
+  flex: 0 1 180px;
+  height: 2px;
+  margin-right: 12px;
+  background: var(--accentClrDark);
+}
+
+/* --- 25.12 MODELE RP 2 ------------------------------------------------- */
+
+.lof-rp-2 .lof-rp-image {
+  margin: 0 auto 8px;
+}
+
+.lof-rp-2 :is(.lof-rp-titre, .lof-date, .lof-rp-partenaire) {
+  text-align: center;
+}
+
+.lof-rp-2 .lof-rp-cw {
+  margin-top: 14px;
+  padding: 10px;
+  background: var(--neutralDark);
+  border-radius: 6px;
+  text-align: center;
+}
+
+/* --- 25.13 MODELES RP 3 ET 4 ------------------------------------------- */
+
+.lof-rp :is(.lof-rp-3-entete, .lof-rp-4-entete) {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.lof-rp .lof-rp-infos {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.lof-rp .lof-rp-infos .lof-intro {
+  margin-top: 8px;
+}
+
+.lof-rp :is(.lof-rp-3-entete, .lof-rp-4-entete) .lof-rp-image {
+  flex: none;
+  margin-left: 16px;
+}
+
+.lof-rp-4 .lof-rp-image {
+  width: 120px;
+  height: 230px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.lof-rp-4 .lof-rp-cw {
+  margin-top: 12px;
+}
+
+/* --- 25.14 FAMILLES : PARTIE FIXE -------------------------------------- */
+
+.lof-famille .lof-famille-titre {
+  margin-bottom: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.lof-famille .lof-famille-titre .lof-titre {
+  font-size: 34px;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 3px;
+  color: var(--accentClrAlt);
+}
+
+.lof-famille .lof-famille-statut {
+  margin-top: 3px;
+  color: var(--accentClrDark);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.lof-famille .lof-famille-theme,
+.lof-famille .lof-famille-infos {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.lof-famille .lof-famille-theme .lof-rond {
+  width: 124px;
+  height: 124px;
+  border-width: 12px;
+  margin: 0 auto 12px;
+}
+
+.lof-famille .lof-famille-infos {
+  display: flex;
+  flex-direction: column;
+  margin-left: 14px;
+}
+
+.lof-famille .lof-famille-infos .lof-panel:last-child {
+  flex: 1 1 auto;
+}
+
+.lof-famille .lof-famille-theme .lof-sous-titre,
+.lof-famille .lof-famille-infos .lof-sous-titre {
+  text-align: center;
+}
+
+/* --- 25.15 FAMILLES : ONGLETS I, II ET III ------------------------------ */
+
+.lof-famille .lof-famille-tabs {
+  position: relative;
+  margin-top: 12px;
+}
+
+/* Radios accessibles au clavier, mais invisibles à l'écran. */
+.lof-famille .lof-famille-tabs > input[type="radio"] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%);
   white-space: nowrap;
-  opacity: .4;
-  transition: opacity .2s ease;
 }
 
-/* Survol des encarts */
-.lof-scenario-cw:hover,
-.lof-scenario-details:hover {
-  scrollbar-color: var(--borderClr) transparent;
+.lof-famille .lof-famille-nav {
+  text-align: center;
+  padding: 10px;
 }
 
-.lof-scenario-cw:hover::before,
-.lof-scenario-details:hover::before {
-  opacity: .8;
+.lof-famille .lof-famille-nav .lof-sous-titre {
+  margin-bottom: 10px;
+  font-size: 25px;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 2px;
+  color: var(--accentClrAlt);
 }
 
-/* Petits écrans */
+.lof-famille .lof-famille-nav > label {
+  display: inline-flex;
+  width: 54px;
+  height: 48px;
+  margin: 0 6px;
+  align-items: center;
+  justify-content: center;
+  background: var(--body);
+  border: 2px solid var(--accentClrAlt);
+  border-radius: 6px;
+  color: var(--textColor);
+  font: 400 25px/1 var(--font), sans-serif;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.lof-famille .lof-famille-nav > label:hover {
+  border-color: var(--accentClrDark);
+}
+
+.lof-famille .lof-famille-pane {
+  display: none;
+  margin-top: 12px;
+}
+
+.lof-famille .lof-famille-tabs > .lof-famille-radio-1:checked ~ .lof-famille-nav > .lof-famille-label-1,
+.lof-famille .lof-famille-tabs > .lof-famille-radio-2:checked ~ .lof-famille-nav > .lof-famille-label-2,
+.lof-famille .lof-famille-tabs > .lof-famille-radio-3:checked ~ .lof-famille-nav > .lof-famille-label-3 {
+  background: var(--accentClrDark);
+  border-color: var(--accentClrDark);
+  color: var(--neutral);
+}
+
+.lof-famille .lof-famille-tabs > .lof-famille-radio-1:focus-visible ~ .lof-famille-nav > .lof-famille-label-1,
+.lof-famille .lof-famille-tabs > .lof-famille-radio-2:focus-visible ~ .lof-famille-nav > .lof-famille-label-2,
+.lof-famille .lof-famille-tabs > .lof-famille-radio-3:focus-visible ~ .lof-famille-nav > .lof-famille-label-3 {
+  outline: 2px solid var(--textColor);
+  outline-offset: 3px;
+}
+
+.lof-famille .lof-famille-tabs > .lof-famille-radio-1:checked ~ .lof-famille-pane-1,
+.lof-famille .lof-famille-tabs > .lof-famille-radio-2:checked ~ .lof-famille-pane-2,
+.lof-famille .lof-famille-tabs > .lof-famille-radio-3:checked ~ .lof-famille-pane-3 {
+  display: block;
+}
+
+.lof-famille .lof-famille-entete .lof-rond {
+  width: 84px;
+  height: 84px;
+}
+
+.lof-famille .lof-famille-entete .lof-sous-titre {
+  margin-bottom: 4px;
+}
+
+.lof-famille .lof-famille-entete .lof-legende {
+  font-weight: 700;
+}
+
+.lof-famille .lof-famille-note {
+  flex: 1.2 1 0;
+  margin-left: 12px;
+}
+
+.lof-famille .lof-famille-section {
+  margin-top: 16px;
+}
+
+.lof-famille .lof-famille-section .lof-rubrique {
+  margin-bottom: 6px;
+}
+
+.lof-famille .lof-famille-membre ~ .lof-famille-membre {
+  margin-top: 12px;
+}
+
+.lof-famille .lof-famille-membre .lof-legende:first-child {
+  padding-bottom: 4px;
+  margin-bottom: 6px;
+  border-bottom: 2px solid var(--accentClr);
+  font-weight: 700;
+}
+
+.lof-famille .lof-famille-membre .lof-legende:last-child {
+  margin-top: 5px;
+  font-style: italic;
+}
+
+/* --- 25.16 LARGEURS REDUITES : ADAPTATION AU MESSAGE ------------------- */
+
+@container (max-width: 600px) {
+  .lof-histoire .lof-histoire-entete {
+    margin-top: 64px;
+  }
+
+  .lof-histoire :is(.lof-citation, .lof-histoire-date) {
+    max-width: 48%;
+  }
+
+  .lof-scenario .lof-scenario-details::before {
+    white-space: normal;
+  }
+
+  .lof-scenario .lof-scenario-grille {
+    flex-wrap: wrap;
+  }
+
+  .lof-scenario .lof-scenario-stats {
+    flex: 1 1 0;
+  }
+
+  .lof-scenario .lof-scenario-infos {
+    flex: 0 0 100%;
+    height: 310px;
+    margin: 12px 0 0;
+  }
+
+  .lof-prelien-detail .lof-prelien-entete,
+  .lof-famille .lof-famille-entete {
+    flex-wrap: wrap;
+  }
+
+  .lof-famille .lof-famille-note {
+    flex: 0 0 100%;
+    margin: 10px 0 0;
+  }
+}
+
+@container (max-width: 460px) {
+  .lof-fiche .lof-row:not(.lof-scenario-grille) {
+    display: block;
+  }
+
+  .lof-scenario .lof-scenario-stats,
+  .lof-scenario .lof-scenario-portrait {
+    flex: 0 0 100%;
+    height: auto;
+    margin: 0 0 12px;
+  }
+
+  .lof-scenario .lof-scenario-stat {
+    flex: none;
+    min-height: 60px;
+  }
+
+  .lof-scenario .lof-scenario-avatar {
+    width: 200px;
+    margin: auto;
+  }
+
+  .lof-scenario .lof-scenario-fc {
+    flex: none;
+  }
+
+  .lof-presentation .lof-presentation-avatar,
+  .lof-lien .lof-portrait {
+    margin: 12px auto 0;
+  }
+
+  .lof-presentation .lof-feat {
+    margin: 4px 0 0;
+  }
+
+  .lof-presentation .lof-presentation-section .lof-sous-titre {
+    font-size: 22px;
+  }
+
+  .lof-histoire .lof-histoire-entete {
+    margin-top: 62px;
+  }
+
+  .lof-histoire .lof-histoire-entete,
+  .lof-rp :is(.lof-rp-3-entete, .lof-rp-4-entete) {
+    flex-direction: column;
+  }
+
+  .lof-histoire .lof-citation {
+    max-width: none;
+  }
+
+  .lof-histoire .lof-histoire-date {
+    align-self: flex-end;
+    max-width: none;
+    margin: 6px 0 0;
+  }
+
+  .lof-rp :is(.lof-rp-3-entete, .lof-rp-4-entete) .lof-rp-image {
+    margin: 12px auto 0;
+  }
+
+  .lof-famille .lof-famille-infos {
+    margin: 12px 0 0;
+  }
+
+  .lof-bienvenue .lof-images img ~ img {
+    margin-left: 10px;
+  }
+
+  .lof-liste-liens > .lof-panel.lof-entree-lien {
+    padding-right: 16px;
+  }
+
+  .lof-liste-liens .lof-entree-lien .lof-rond {
+    position: static;
+    float: right;
+    width: 96px;
+    height: 96px;
+    margin: -8px -8px 8px 8px;
+  }
+}
+
 @media (max-width: 650px) {
   .lof-fiche.lof-scenario {
     width: 100%;
     margin: 0;
-  }
-
-  .lof-scenario-grille {
-    grid-template-columns: minmax(0, 1fr) 200px;
-    grid-template-rows: 420px 300px;
-  }
-
-  .lof-scenario-infos {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    height: 300px;
-  }
-}
-
-@media (max-width: 450px) {
-  .lof-scenario-grille {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 420px 420px 300px;
-  }
-
-  .lof-scenario-portrait {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .lof-scenario-stats {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .lof-scenario-infos {
-    grid-column: 1;
-    grid-row: 3;
   }
 }
