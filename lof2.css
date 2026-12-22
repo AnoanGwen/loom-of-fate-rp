@@ -1653,6 +1653,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
 /* --- 25.5 PRESENTATION : PREMIER MESSAGE ------------------------------- */
 
+/* En-tête */
+
 .lof-presentation .lof-head::after {
   display: none;
 }
@@ -1668,6 +1670,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   color: var(--accentClr);
   font: 400 20px/1.3 "Josefin Sans", var(--font), sans-serif;
 }
+
+/* Content warning et informations joueur */
 
 .lof-presentation .lof-presentation-infos {
   display: flex;
@@ -1701,6 +1705,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   font-variant-caps: all-small-caps;
 }
 
+/* Avatar principal */
+
 .lof-presentation .lof-presentation-avatar {
   flex: 0 0 200px;
   width: 200px;
@@ -1712,12 +1718,15 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   object-fit: cover;
 }
 
-/* Images rondes à cheval sur le haut des deux encadrés. */
+/* Encadrés de présentation */
+
 .lof-presentation .lof-panel.lof-presentation-section {
   position: relative;
   margin-top: 50px;
   padding: 16px;
 }
+
+/* Images rondes à cheval sur le haut des encadrés */
 
 .lof-presentation .lof-presentation-section .lof-rond {
   position: absolute;
@@ -1729,6 +1738,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   padding: 0;
 }
 
+/* Titres des encadrés */
+
 .lof-presentation .lof-presentation-section .lof-sous-titre {
   min-height: 40px;
   margin: 0 0 6px 100px;
@@ -1738,6 +1749,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   font-size: 30px;
   font-weight: 400;
 }
+
+/* Encadré avec image à droite */
 
 .lof-presentation .lof-presentation-section.lof-droite .lof-rond {
   right: 16px;
@@ -1753,20 +1766,29 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   padding-top: 12px;
 }
 
-/* Onglets indépendants du bloc Identité. */
-.lof-presentation .lof-identite-tabs {
+/* --- ONGLETS VERTICAUX DE PRESENTATION ----------------- */
+
+.lof-presentation .lof-onglets {
   position: relative;
-  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  margin-top: 56px;
   font-size: 0;
   line-height: 0;
-  text-align: center;
 }
 
-.lof-presentation .lof-identite-tabs > br {
+/* Masquer les retours automatiques */
+
+.lof-presentation .lof-onglets > br,
+.lof-presentation .lof-onglets-nav > br {
   display: none !important;
 }
 
-.lof-presentation .lof-identite-tabs > input[type="radio"] {
+/* Masquer les boutons radio */
+
+.lof-presentation .lof-onglets > input[type="radio"] {
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;
@@ -1776,61 +1798,104 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   clip-path: inset(50%);
 }
 
-/* Barre des onglets Identité, sans titre. */
-.lof-presentation .lof-identite-nav {
+/* Navigation verticale */
+
+.lof-presentation .lof-onglets-nav {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  background: transparent;
+  border: none;
   text-align: center;
-  padding: 10px;
 }
 
-.lof-presentation .lof-identite-nav > label {
-  display: inline-flex;
-  width: 54px;
-  height: 48px;
-  margin: 0 6px;
+/* Boutons */
+
+.lof-presentation .lof-onglets-nav > label {
+  display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--body);
-  border: 2px solid transparent;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: 8px;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
   border-radius: 6px;
   color: var(--textColor);
-  font: 400 25px/1 "Josefin Sans", var(--font), sans-serif;
+  font: 400 16px/1.2 var(--font), sans-serif;
   cursor: pointer;
-  vertical-align: middle;
 }
 
-.lof-presentation .lof-identite-nav > label:hover {
+/* Survol des boutons */
+
+.lof-presentation .lof-onglets-nav > label:hover {
   background: var(--neutralDark);
 }
 
-.lof-presentation .lof-identite-tabs > .lof-identite-radio-1:checked ~ .lof-identite-nav > .lof-identite-label-1,
-.lof-presentation .lof-identite-tabs > .lof-identite-radio-2:checked ~ .lof-identite-nav > .lof-identite-label-2,
-.lof-presentation .lof-identite-tabs > .lof-identite-radio-3:checked ~ .lof-identite-nav > .lof-identite-label-3 {
+/* Bouton actif */
+
+.lof-presentation .lof-onglets > .lof-onglet-radio-1:checked ~ .lof-onglets-nav > .lof-onglet-label-1,
+.lof-presentation .lof-onglets > .lof-onglet-radio-2:checked ~ .lof-onglets-nav > .lof-onglet-label-2,
+.lof-presentation .lof-onglets > .lof-onglet-radio-3:checked ~ .lof-onglets-nav > .lof-onglet-label-3 {
   background: var(--accentClrDark);
-  border-color: var(--accentClrDark);
   color: var(--neutral);
+  font-weight: 700;
 }
 
-.lof-presentation .lof-identite-tabs > .lof-identite-radio-1:focus-visible ~ .lof-identite-nav > .lof-identite-label-1,
-.lof-presentation .lof-identite-tabs > .lof-identite-radio-2:focus-visible ~ .lof-identite-nav > .lof-identite-label-2,
-.lof-presentation .lof-identite-tabs > .lof-identite-radio-3:focus-visible ~ .lof-identite-nav > .lof-identite-label-3 {
+/* Navigation au clavier */
+
+.lof-presentation .lof-onglets > .lof-onglet-radio-1:focus-visible ~ .lof-onglets-nav > .lof-onglet-label-1,
+.lof-presentation .lof-onglets > .lof-onglet-radio-2:focus-visible ~ .lof-onglets-nav > .lof-onglet-label-2,
+.lof-presentation .lof-onglets > .lof-onglet-radio-3:focus-visible ~ .lof-onglets-nav > .lof-onglet-label-3 {
   outline: 2px solid var(--textColor);
   outline-offset: 3px;
 }
 
-.lof-presentation .lof-identite-tabs > .lof-identite-pane {
+/* Contenu des onglets */
+
+.lof-presentation .lof-onglets > .lof-onglet-pane {
   display: none;
   text-align: left;
 }
 
-.lof-presentation .lof-identite-tabs > .lof-panel.lof-identite-pane {
-  margin-top: 44px;
+.lof-presentation .lof-onglets > .lof-panel.lof-onglet-pane {
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 0;
+  min-width: 0;
   min-height: 210px;
 }
 
-.lof-presentation .lof-identite-tabs > .lof-identite-radio-1:checked ~ .lof-identite-pane-1,
-.lof-presentation .lof-identite-tabs > .lof-identite-radio-2:checked ~ .lof-identite-pane-2,
-.lof-presentation .lof-identite-tabs > .lof-identite-radio-3:checked ~ .lof-identite-pane-3 {
+/* Afficher uniquement l'onglet sélectionné */
+
+.lof-presentation .lof-onglets > .lof-onglet-radio-1:checked ~ .lof-onglet-pane-1,
+.lof-presentation .lof-onglets > .lof-onglet-radio-2:checked ~ .lof-onglet-pane-2,
+.lof-presentation .lof-onglets > .lof-onglet-radio-3:checked ~ .lof-onglet-pane-3 {
   display: block;
+}
+
+/* Adaptation des onglets aux petits écrans */
+
+@container (max-width: 460px) {
+  .lof-presentation .lof-onglets {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 55px;
+    margin-top: 12px;
+  }
+
+  .lof-presentation .lof-onglets-nav {
+    flex-direction: row;
+  }
+
+  .lof-presentation .lof-onglets > .lof-panel.lof-onglet-pane {
+    grid-column: 1;
+    grid-row: 2;
+  }
 }
 
 /* --- 25.6 PRESENTATION : HISTOIRE -------------------------------------- */
