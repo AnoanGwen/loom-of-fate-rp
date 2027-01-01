@@ -2484,7 +2484,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
 .lof-famille .lof-row.lof-famille-entete {
   display: grid;
-  grid-template-columns: 106px minmax(0, 1fr) minmax(0, 44%);
+  grid-template-columns: 106px minmax(max-content, 1fr) minmax(0, 1.3fr);
   align-items: start;
   column-gap: 16px;
   row-gap: 14px;
@@ -2508,11 +2508,16 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   min-width: 0;
 }
 
+.lof-famille .lof-famille-entete:not(:has(> .lof-famille-note)) .lof-entete-infos {
+  grid-column: 2 / -1;
+}
+
 .lof-famille .lof-famille-entete .lof-sous-titre {
   margin: 0 0 10px;
   font-family: "Josefin Sans", var(--font), sans-serif;
   font-size: 25px;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .lof-famille .lof-famille-entete .lof-legende {
@@ -2540,6 +2545,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   font-size: 25px;
 }
 
+/* Membres et préliens */
+
 .lof-famille .lof-famille-membre ~ .lof-famille-membre {
   margin-top: 12px;
 }
@@ -2556,7 +2563,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   color: var(--textColor);
 }
 
-/* Titres des sous-parties (par exemple Unité / Division). */
 .lof-famille .lof-famille-section .lof-texte > :is(b, strong):has(+ br) {
   font-family: "Josefin Sans", var(--font), sans-serif;
   font-size: 16px;
@@ -2624,13 +2630,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
 /* --- 25.16 LARGEURS REDUITES : ADAPTATION AU MESSAGE ------------------- */
 
-@container (720px < width <= 800px) {
-  .lof-famille .lof-famille-entete .lof-sous-titre {
-    min-height: 2.4em;
-  }
-}
-
 @container (max-width: 720px) {
+
   .lof-famille .lof-row.lof-famille-entete {
     grid-template-columns: 106px minmax(0, 1fr);
   }
@@ -2643,6 +2644,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 @container (max-width: 600px) {
+
   .lof-famille > .lof-row {
     display: block;
   }
@@ -2688,6 +2690,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 @container (max-width: 460px) {
+
   .lof-fiche .lof-row:not(.lof-scenario-grille) {
     display: block;
   }
@@ -2750,7 +2753,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   }
 
   .lof-famille .lof-famille-entete .lof-sous-titre {
-    min-height: 2.4em;
+    white-space: normal;
   }
 
   .lof-famille .lof-famille-chrono-ligne {
