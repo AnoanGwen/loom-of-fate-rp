@@ -1167,10 +1167,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
 /* --- 25.1 BASE COMMUNE ------------------------------------------------- */
 
-/* Josefin Sans : charger la police au début du CSS général ou dans le head.
-   Corps du texte : Luciole 14px ; titres : Josefin Sans,
-   Luciole ou Times New Roman selon la fiche. */
-
 .lof-fiche,
 .lof-fiche * {
   box-sizing: border-box;
@@ -1199,19 +1195,16 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   object-position: center;
 }
 
-/* Uniquement les retours automatiques des conteneurs de mise en page. */
 .lof-fiche > br,
 .lof-fiche :is(.lof-stack, .lof-panel, .lof-row, .lof-head, .lof-images, .lof-button-row, .lof-scenario-stat, .lof-scenario-scroll, .lof-section, .lof-chapitre, .lof-famille-section, .lof-famille-membre, .lof-famille-tabs, .lof-famille-nav, .lof-famille-pane) > br {
   display: none !important;
 }
 
-/* Les espaces insécables générés par l'éditeur ne créent pas de colonnes. */
 .lof-fiche :is(.lof-stack, .lof-row, .lof-head, .lof-images, .lof-button-row, .lof-panel, .lof-famille-tabs, .lof-famille-nav, .lof-famille-pane, .lof-scenario-stat, .lof-scenario-scroll) {
   font-size: 0;
   line-height: 0;
 }
 
-/* Les véritables zones de texte conservent leurs sauts de ligne. */
 .lof-fiche :is(.lof-texte, .lof-note, .lof-intro, .lof-legende, .lof-rp-cw, .lof-scenario-valeur, .lof-scenario-fc, .lof-scenario-texte, .lof-famille-statut) {
   color: var(--textColor);
   font-family: var(--font), sans-serif;
@@ -1255,7 +1248,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   margin-top: 12px;
 }
 
-/* Titres communs */
+/* Titres */
 .lof-fiche :is(.lof-titre, .lof-sous-titre, .lof-rubrique) {
   margin: 0;
   color: var(--accentClrDark);
@@ -1352,6 +1345,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   display: flex;
   align-items: stretch;
   min-width: 0;
+  min-height: 480px;
   padding: 12px;
 }
 
@@ -1359,7 +1353,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  height: 456px;
+  min-height: 456px;
+  height: auto;
   gap: 0;
 }
 
@@ -1375,6 +1370,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 .lof-scenario .lof-scenario-infos {
   flex: 1.4 1 0;
   margin-left: 12px;
+  contain: size;
 }
 
 .lof-scenario .lof-scenario-stat,
@@ -1389,10 +1385,10 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   position: relative;
   display: flex;
   flex-direction: column;
-  flex: 1 1 0;
-  min-height: 0;
+  flex: 1 0 auto;
+  min-height: 60px;
   padding: 6px 10px;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .lof-scenario .lof-scenario-stat ~ .lof-scenario-stat {
@@ -1403,7 +1399,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   content: "”";
   position: absolute;
   right: 6px;
-  bottom: -12px;
+  bottom: 0;
   color: var(--textColor);
   font: 65px/1 Georgia, serif;
   opacity: .1;
@@ -1427,8 +1423,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   margin-top: 3px;
   font-size: 14px;
   line-height: 1.2;
-  overflow: auto;
-  scrollbar-width: thin;
+  overflow: visible;
+  overflow-wrap: anywhere;
 }
 
 .lof-scenario .lof-scenario-avatar {
@@ -1442,15 +1438,15 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
 .lof-scenario .lof-scenario-fc {
   display: block;
-  flex: 1 1 0;
-  min-height: 0;
+  flex: 1 0 0;
+  min-height: min-content;
   margin-top: 10px;
   padding: 10px;
   align-content: center;
   font-weight: 700;
   font-variant-caps: all-small-caps;
   text-align: center;
-  overflow: auto;
+  overflow: visible;
 }
 
 .lof-scenario .lof-scenario-fc ~ .lof-scenario-fc {
@@ -1459,7 +1455,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   font-variant-caps: normal;
 }
 
-/* Deux encarts de faceclaim, de même hauteur. */
 .lof-scenario .lof-scenario-scroll {
   container-type: inline-size;
   display: flex;
@@ -1478,14 +1473,13 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   margin-top: 14px;
 }
 
-/* Titres en filigrane : taille adaptée à la largeur de chaque encart. */
 .lof-scenario .lof-scenario-scroll::before {
   display: block;
   flex: none;
   margin-bottom: 5px;
   color: var(--textColor);
-  font-family: "Times New Roman", Times, serif;
-  font-size: clamp(14px, 7.7cqi, 25px);
+  font-family: "Josefin Sans", var(--font), sans-serif;
+  font-size: clamp(13px, 6.8cqi, 25px);
   font-weight: 400;
   font-variant: normal;
   letter-spacing: 0;
@@ -1536,6 +1530,10 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   text-transform: none;
 }
 
+.lof-bienvenue .lof-trait {
+  background: var(--accentClrDark);
+}
+
 .lof-bienvenue .lof-bienvenue-etoile {
   display: block;
   flex: none;
@@ -1558,7 +1556,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   padding: 3px;
   background: var(--body);
   border: 8px solid var(--body);
-  outline: 1px solid var(--accentClr);
+  outline: 1px solid var(--accentClrDark);
   outline-offset: -1px;
   border-radius: 50%;
 }
@@ -1568,7 +1566,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 .lof-bienvenue .lof-note {
-  background: var(--body);
+  background: var(--neutral);
+  border: 1px solid var(--borderClr);
 }
 
 .lof-bienvenue .lof-suite {
@@ -1576,7 +1575,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   align-items: center;
   margin: 14px 0 10px;
   color: var(--textColor);
-  font: 400 27px/1.25 var(--font), sans-serif;
+  font: 400 27px/1.25 "Josefin Sans", var(--font), sans-serif;
   font-variant-caps: all-small-caps;
   text-align: left;
 }
@@ -1586,7 +1585,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   flex: 0 1 100px;
   height: 2px;
   margin-left: 14px;
-  background: var(--accentClr);
+  background: var(--accentClrDark);
 }
 
 .lof-bienvenue .lof-button-row {
@@ -1604,9 +1603,9 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   min-height: 36px;
   margin: 4px;
   padding: 6px 10px;
-  background: var(--accentClr);
+  background: var(--accentClrDark);
   border-radius: 4px;
-  color: var(--textColorOnAccent, var(--body)) !important;
+  color: var(--neutral) !important;
   font-size: 14px;
   font-weight: 700;
   font-variant-caps: all-small-caps;
@@ -1615,7 +1614,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 .lof-bienvenue .lof-button-row a:hover {
-  background: var(--accentClrDark);
+  background: var(--accentClrAlt);
   color: var(--neutral) !important;
 }
 
@@ -1643,7 +1642,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
 .lof-preliens .lof-note {
   margin-top: 10px;
-  background: var(--body);
+  background: var(--neutral);
+  border: 1px solid var(--borderClr);
 }
 
 .lof-preliens .lof-trait {
@@ -1651,8 +1651,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 /* --- 25.5 PRESENTATION : PREMIER MESSAGE ------------------------------- */
-
-/* En-tête */
 
 .lof-presentation .lof-head::after {
   display: none;
@@ -1669,8 +1667,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   color: var(--accentClr);
   font: 400 20px/1.3 "Josefin Sans", var(--font), sans-serif;
 }
-
-/* Content warning et informations joueur */
 
 .lof-presentation .lof-presentation-infos {
   display: flex;
@@ -1704,8 +1700,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   font-variant-caps: all-small-caps;
 }
 
-/* Avatar principal */
-
 .lof-presentation .lof-presentation-avatar {
   flex: 0 0 200px;
   width: 200px;
@@ -1717,15 +1711,11 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   object-fit: cover;
 }
 
-/* Encadrés de présentation */
-
 .lof-presentation .lof-panel.lof-presentation-section {
   position: relative;
   margin-top: 50px;
   padding: 16px;
 }
-
-/* Images rondes à cheval sur le haut des encadrés */
 
 .lof-presentation .lof-presentation-section .lof-rond {
   position: absolute;
@@ -1737,8 +1727,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   padding: 0;
 }
 
-/* Titres des encadrés */
-
 .lof-presentation .lof-presentation-section .lof-sous-titre {
   min-height: 40px;
   margin: 0 0 6px 100px;
@@ -1748,8 +1736,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   font-size: 30px;
   font-weight: 400;
 }
-
-/* Encadré avec image à droite */
 
 .lof-presentation .lof-presentation-section.lof-droite .lof-rond {
   right: 16px;
@@ -1765,8 +1751,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   padding-top: 12px;
 }
 
-/* --- ONGLETS VERTICAUX DE PRESENTATION ----------------- */
-
 .lof-presentation .lof-onglets {
   position: relative;
   display: grid;
@@ -1778,14 +1762,10 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   line-height: 0;
 }
 
-/* Masquer les retours automatiques */
-
 .lof-presentation .lof-onglets > br,
 .lof-presentation .lof-onglets-nav > br {
   display: none !important;
 }
-
-/* Masquer les boutons radio */
 
 .lof-presentation .lof-onglets > input[type="radio"] {
   position: absolute !important;
@@ -1796,8 +1776,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   overflow: hidden !important;
   clip-path: inset(50%);
 }
-
-/* Navigation verticale */
 
 .lof-presentation .lof-onglets-nav {
   grid-column: 1;
@@ -1810,8 +1788,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   border: none;
   text-align: center;
 }
-
-/* Boutons */
 
 .lof-presentation .lof-onglets-nav > label {
   display: flex;
@@ -1826,17 +1802,13 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   border: none;
   border-radius: 6px;
   color: var(--textColor);
-  font: 400 16px/1.2 var(--font), sans-serif;
+  font: 400 16px/1.2 "Josefin Sans", var(--font), sans-serif;
   cursor: pointer;
 }
-
-/* Survol des boutons */
 
 .lof-presentation .lof-onglets-nav > label:hover {
   background: var(--neutralDark);
 }
-
-/* Bouton actif */
 
 .lof-presentation .lof-onglets > .lof-onglet-radio-1:checked ~ .lof-onglets-nav > .lof-onglet-label-1,
 .lof-presentation .lof-onglets > .lof-onglet-radio-2:checked ~ .lof-onglets-nav > .lof-onglet-label-2,
@@ -1846,16 +1818,12 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   font-weight: 700;
 }
 
-/* Navigation au clavier */
-
 .lof-presentation .lof-onglets > .lof-onglet-radio-1:focus-visible ~ .lof-onglets-nav > .lof-onglet-label-1,
 .lof-presentation .lof-onglets > .lof-onglet-radio-2:focus-visible ~ .lof-onglets-nav > .lof-onglet-label-2,
 .lof-presentation .lof-onglets > .lof-onglet-radio-3:focus-visible ~ .lof-onglets-nav > .lof-onglet-label-3 {
   outline: 2px solid var(--textColor);
   outline-offset: 3px;
 }
-
-/* Contenu des onglets */
 
 .lof-presentation .lof-onglets > .lof-onglet-pane {
   display: none;
@@ -1867,18 +1835,28 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   grid-row: 1;
   margin-top: 0;
   min-width: 0;
-  min-height: 210px;
+  height: 350px;
+  min-height: 350px;
 }
 
-/* Afficher uniquement l'onglet sélectionné */
+.lof-presentation .lof-onglet-pane > .lof-sous-titre {
+  flex: none;
+}
+
+.lof-presentation .lof-onglet-pane > .lof-texte {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
 
 .lof-presentation .lof-onglets > .lof-onglet-radio-1:checked ~ .lof-onglet-pane-1,
 .lof-presentation .lof-onglets > .lof-onglet-radio-2:checked ~ .lof-onglet-pane-2,
 .lof-presentation .lof-onglets > .lof-onglet-radio-3:checked ~ .lof-onglet-pane-3 {
-  display: block;
+  display: flex;
+  flex-direction: column;
 }
-
-/* Adaptation des onglets aux petits écrans */
 
 @container (max-width: 460px) {
   .lof-presentation .lof-onglets {
@@ -2003,14 +1981,38 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 .lof-prelien-detail .lof-prelien-entete {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "image nom disponibilite"
+    "image infos infos";
+  align-items: start;
+  gap: 6px 14px;
   margin-bottom: 28px;
 }
 
 .lof-prelien-detail .lof-rond {
-  width: 106px;
-  height: 106px;
+  grid-area: image;
+  width: 124px;
+  height: 124px;
   padding: 5px;
   object-position: top;
+}
+
+.lof-prelien-detail .lof-prelien-entete > .lof-entete-infos {
+  display: contents;
+}
+
+.lof-prelien-detail .lof-prelien-entete .lof-titre {
+  grid-area: nom;
+  align-self: baseline;
+  margin: 0;
+}
+
+.lof-prelien-detail .lof-prelien-entete .lof-texte {
+  grid-area: infos;
+  align-self: start;
 }
 
 .lof-prelien-detail .lof-note {
@@ -2028,17 +2030,17 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 .lof-prelien-detail .lof-disponibilite {
-  flex: 0 1 auto;
-  margin-left: 12px;
-  align-self: flex-start;
+  grid-area: disponibilite;
+  margin: 0;
+  align-self: baseline;
   color: var(--textColor);
-  font: 400 clamp(30px, 6cqi, 60px)/1 "Times New Roman", Times, serif;
+  font: 400 clamp(26px, 5cqi, 40px)/1 "Times New Roman", Times, serif;
   opacity: .35;
   text-align: right;
 }
 
 .lof-prelien-detail .lof-section ~ .lof-section {
-  margin-top: 14px;
+  margin-top: 30px;
 }
 
 .lof-prelien-detail .lof-rubrique {
@@ -2109,7 +2111,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 .lof-lien .lof-lien-grille {
-  margin: 12px 0;
+  margin: 30px 0 16px;
 }
 
 .lof-lien .lof-lien-description {
@@ -2117,19 +2119,23 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   height: 340px;
   overflow: auto;
   scrollbar-width: thin;
-  background: var(--body);
+  background: var(--neutral);
+  border: 1px solid var(--borderClr);
 }
 
 .lof-lien .lof-portrait {
-  margin-left: 16px;
+  margin-left: 30px;
+  background: var(--neutral);
+  border: 1px solid var(--borderClr);
 }
 
 .lof-lien .lof-lien-recherches {
-  background: var(--body);
+  background: var(--neutral);
+  border: 1px solid var(--borderClr);
 }
 
 .lof-lien .lof-rubrique {
-  font-family: var(--font), sans-serif;
+  font-family: "Josefin Sans", var(--font), sans-serif;
 }
 
 /* --- 25.10 MODELES DE RP : BASE COMMUNE -------------------------------- */
@@ -2200,7 +2206,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   background: var(--neutral);
   border: 1px solid var(--borderClr);
   border-radius: 6px;
-  font: 400 14px/1.4 var(--font), sans-serif;
+  font: 400 16px/1.4 var(--font), sans-serif;
 }
 
 .lof-rp-1 .lof-rp-titre {
@@ -2249,8 +2255,8 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 
 /* --- 25.12 MODELE RP 2 ------------------------------------------------- */
 
-.lof-rp-2 .lof-rp-image {
-  margin: 0 auto 8px;
+.lof-fiche.lof-rp-2 .lof-rp-image {
+  margin: 0 auto 20px;
 }
 
 .lof-rp-2 :is(.lof-rp-titre, .lof-date, .lof-rp-partenaire) {
@@ -2307,7 +2313,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 .lof-famille .lof-famille-titre .lof-titre {
-  font-size: 34px;
+  font-size: 25px;
   font-weight: 400;
   font-variant-caps: all-small-caps;
   letter-spacing: 3px;
@@ -2328,7 +2334,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   min-width: 0;
 }
 
-/* Grandes cartes, à hauteur libre, comme dans la maquette d'origine. */
 .lof-famille > .lof-row {
   align-items: stretch;
 }
@@ -2352,7 +2357,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   width: 136px;
   height: 136px;
   border-width: 15px;
-  margin: 0 auto 20px;
+  margin: 0 auto 14px;
 }
 
 .lof-famille .lof-famille-theme .lof-sous-titre {
@@ -2367,9 +2372,9 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 .lof-famille .lof-famille-infos {
   display: grid;
   grid-template-rows: repeat(2, minmax(min-content, 1fr));
-  gap: 20px;
+  gap: 14px;
   align-self: stretch;
-  margin-left: 20px;
+  margin-left: 14px;
 }
 
 .lof-famille .lof-famille-infos > .lof-panel {
@@ -2384,6 +2389,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 .lof-famille .lof-famille-theme .lof-sous-titre,
 .lof-famille .lof-famille-infos .lof-sous-titre {
   text-align: center;
+  font-size: 25px;
 }
 
 /* --- 25.15 FAMILLES : ONGLETS I, II ET III ------------------------------ */
@@ -2393,7 +2399,6 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   margin-top: 12px;
 }
 
-/* Radios accessibles au clavier, mais invisibles à l'écran. */
 .lof-famille .lof-famille-tabs > input[type="radio"] {
   position: absolute !important;
   width: 1px !important;
@@ -2442,6 +2447,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 .lof-famille .lof-famille-pane {
   display: none;
   min-height: 220px;
+  padding: 30px;
   margin-top: 12px;
 }
 
@@ -2466,38 +2472,61 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   display: block;
 }
 
+.lof-famille .lof-row.lof-famille-entete {
+  display: grid;
+  grid-template-columns: 106px minmax(0, 1fr) minmax(0, 32%);
+  align-items: start;
+  column-gap: 20px;
+  row-gap: 14px;
+  margin: 0 0 30px;
+  padding: 0 30px;
+}
+
 .lof-famille .lof-famille-entete .lof-rond {
-  width: 96px;
-  height: 96px;
-  padding: 5px;
+  grid-column: 1;
+  grid-row: 1;
+  width: 106px;
+  height: 106px;
+  padding: 7px;
+  border: 8px solid var(--body);
 }
 
 .lof-famille .lof-famille-entete .lof-entete-infos {
-  margin-left: 24px;
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  min-width: 0;
 }
 
 .lof-famille .lof-famille-entete .lof-sous-titre {
-  margin-bottom: 4px;
-  font-family: var(--font), sans-serif;
+  margin: 0 0 10px;
+  font-family: "Josefin Sans", var(--font), sans-serif;
+  font-size: 25px;
+  line-height: 1.2;
 }
 
 .lof-famille .lof-famille-entete .lof-legende {
-  margin-left: 20px;
+  margin: 0 0 0 20px;
   font-weight: 700;
 }
 
 .lof-famille .lof-famille-note {
-  flex: 1.2 1 0;
-  margin-left: 12px;
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0;
+  padding: 30px;
+  min-width: 0;
 }
 
 .lof-famille .lof-famille-section {
-  margin-top: 16px;
+  margin-top: 24px;
+  padding: 0 30px;
 }
 
 .lof-famille .lof-famille-section .lof-rubrique {
   margin-bottom: 6px;
-  font-family: var(--font), sans-serif;
+  font-family: "Josefin Sans", var(--font), sans-serif;
+  font-size: 25px;
 }
 
 .lof-famille .lof-famille-membre ~ .lof-famille-membre {
@@ -2511,6 +2540,15 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   margin-bottom: 6px;
   border-bottom: 2px solid var(--accentClr);
   font-weight: 700;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--textColor);
+}
+
+.lof-famille .lof-famille-section .lof-texte > :is(b, strong):has(+ br) {
+  font-family: "Josefin Sans", var(--font), sans-serif;
+  font-size: 16px;
+  line-height: 1.3;
 }
 
 .lof-famille .lof-famille-membre > .lof-note ~ .lof-legende {
@@ -2519,6 +2557,18 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
 }
 
 /* --- 25.16 LARGEURS REDUITES : ADAPTATION AU MESSAGE ------------------- */
+
+@container (max-width: 720px) {
+  .lof-famille .lof-row.lof-famille-entete {
+    grid-template-columns: 106px minmax(0, 1fr);
+  }
+
+  .lof-famille .lof-famille-note {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0;
+  }
+}
 
 @container (max-width: 600px) {
   .lof-famille > .lof-row {
@@ -2532,9 +2582,9 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   }
 
   .lof-famille .lof-famille-infos {
-  grid-template-rows: auto auto;
-  margin: 12px 0 0;
-}
+    grid-template-rows: auto auto;
+    margin: 12px 0 0;
+  }
 
   .lof-histoire .lof-histoire-entete {
     margin-top: 64px;
@@ -2555,17 +2605,13 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   .lof-scenario .lof-scenario-infos {
     flex: 0 0 100%;
     height: 310px;
+    min-height: 0;
     margin: 12px 0 0;
   }
 
-  .lof-prelien-detail .lof-prelien-entete,
-  .lof-famille .lof-famille-entete {
-    flex-wrap: wrap;
-  }
-
-  .lof-famille .lof-famille-note {
-    flex: 0 0 100%;
-    margin: 10px 0 0;
+  .lof-famille .lof-row.lof-famille-entete,
+  .lof-famille .lof-famille-section {
+    padding-inline: 0;
   }
 }
 
@@ -2578,6 +2624,7 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
   .lof-scenario .lof-scenario-portrait {
     flex: 0 0 100%;
     height: auto;
+    min-height: 0;
     margin: 0 0 12px;
   }
 
@@ -2595,9 +2642,43 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
     flex: none;
   }
 
-  .lof-presentation .lof-presentation-avatar,
-  .lof-lien .lof-portrait {
+  .lof-presentation .lof-presentation-avatar {
     margin: 12px auto 0;
+  }
+
+  .lof-lien .lof-portrait {
+    margin: 30px auto 0;
+  }
+
+  .lof-prelien-detail .lof-row.lof-prelien-entete {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "image nom"
+      "image disponibilite"
+      "infos infos";
+  }
+
+  .lof-prelien-detail .lof-rond {
+    width: 92px;
+    height: 92px;
+  }
+
+  .lof-famille .lof-row.lof-famille-entete {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .lof-famille .lof-famille-entete .lof-rond {
+    width: 80px;
+    height: 80px;
+    padding: 5px;
+  }
+
+  .lof-famille .lof-famille-entete .lof-sous-titre {
+    min-height: 2.4em;
   }
 
   .lof-presentation .lof-feat {
@@ -2660,4 +2741,3 @@ a.aerie-profile-stat:hover .aerie-profile-stat-label {
     margin: -8px -8px 8px 8px;
   }
 }
-
