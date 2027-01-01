@@ -364,6 +364,15 @@
     grid-row: 3;
   }
 }
+
+/* --- 22.5 PRÉVISUALISATION --------------------- */
+
+#preview.post_row,
+#preview .post_message,
+#preview .post_content {
+  background: var(--body) !important;
+}
+
 /* ===== 23. LISTE DES MEMBRES ====================================== */
 
 /* --- 23.1 GRILLE DES MEMBRES ------------------- */
