@@ -667,7 +667,7 @@ body {
   justify-self: center;
   padding: 6px;
   box-sizing: content-box;
-  background: var(--neutral);
+  background: var(--body);
   border: 8px solid var(--accentClr);
   border-radius: 50%;
   overflow: hidden;
